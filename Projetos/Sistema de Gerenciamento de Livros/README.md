@@ -2,11 +2,40 @@
 
 Arquivos desta pasta:
 
+- `biblioteca.html` (interface web para cadastrar livros, buscar no acervo por título, autor ou gênero e ver a quantidade de exemplares por gênero; lê e grava o mesmo formato do `livraria.json`);
 - `livraria.json` (acervo de 22 títulos, com a quantidade registrada de cada um);
 - `livraria_postgresql_anonimizado.json` (exportação relacional do banco, com 10 tabelas e 231 registros; dados pessoais dos clientes substituídos por identificadores);
 - `philos.html` (painel visual de demonstração Philos — Biblioteca Escolar; dados fixos; a página não lê os JSONs);
 - `livros.md` (descrição do projeto).
 
+Para usar a interface do acervo, abra `biblioteca.html` em um navegador. Os dados ficam salvos nesse navegador. Para carregar um arquivo, use "Importar arquivo JSON": os títulos são acrescentados ao acervo atual, sem substituí-lo. Para levar os dados para outro lugar, use "Copiar JSON".
+
 Para abrir o painel, baixe a pasta e abra `philos.html` em um navegador.
+
+**Formato do `livraria.json`**
+
+O arquivo é uma lista de objetos, um por título, em UTF-8. Cada objeto tem estes campos:
+
+- `titulo`, `autor` e `genero`: texto não vazio;
+- `quantidade`: número inteiro, igual a zero ou maior.
+
+Exemplo, com os dois primeiros registros:
+
+```json
+[
+    {
+        "titulo": "O Homem de Aço",
+        "autor": "John Byrne",
+        "genero": "Quadrinhos / Super-heróis",
+        "quantidade": 5
+    },
+    {
+        "titulo": "Man of Steel",
+        "autor": "Alan Moore",
+        "genero": "Quadrinhos / Super-heróis",
+        "quantidade": 0
+    }
+]
+```
 
 O código Python do sistema não está nesta pasta.
