@@ -8,7 +8,7 @@ Arquivos desta pasta:
 - `philos.html` (painel visual de demonstração Philos — Biblioteca Escolar; dados fixos; a página não lê os JSONs);
 - `livros.md` (descrição do projeto).
 
-Para usar a interface do acervo, abra `biblioteca.html` em um navegador. Os dados ficam salvos nesse navegador. Para carregar um arquivo, use "Importar arquivo JSON": os títulos são acrescentados ao acervo atual, sem substituí-lo. Para levar os dados para outro lugar, use "Copiar JSON".
+Para usar a interface do acervo, abra `biblioteca.html` em um navegador. Os dados ficam salvos nesse navegador. Para carregar um arquivo, use "Importar arquivo JSON" e escolha o modo: acrescentar ao acervo atual, ignorando títulos com o mesmo título e autor que já existem; ou substituir o acervo atual, depois de confirmar. Para levar os dados para outro lugar, use "Copiar JSON".
 
 Para abrir o painel, baixe a pasta e abra `philos.html` em um navegador.
 
