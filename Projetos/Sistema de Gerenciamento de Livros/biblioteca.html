@@ -382,6 +382,46 @@ input[type="search"] {
   margin-top: 0.75rem;
 }
 
+/* Importação: escolha do modo e confirmação para substituir */
+.modo-importacao {
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.modo-importacao legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-size: var(--t14);
+  color: var(--tinta-suave);
+}
+
+.modo-importacao label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.modo-importacao input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--tinta);
+}
+
+.confirmacao {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--regua);
+}
+
+.confirmacao p {
+  margin-bottom: 0.75rem;
+}
+
 /* Único momento de movimento: lombadas novas entram na prateleira do gênero */
 @keyframes entrar {
   from { opacity: 0; transform: translateX(16px); }
@@ -478,10 +518,22 @@ input[type="search"] {
       </div>
       <div id="area-lista"></div>
       <p class="nota" id="nota-armazenamento">Salvo neste navegador. Exporte o acervo para usar no sistema Python.</p>
+      <fieldset class="modo-importacao">
+        <legend>Ao importar um arquivo</legend>
+        <label><input type="radio" name="modo-importacao" value="acrescentar" checked> Acrescentar, ignorando títulos que já existem</label>
+        <label><input type="radio" name="modo-importacao" value="substituir"> Substituir o acervo atual</label>
+      </fieldset>
       <div class="acoes">
         <button class="botao-secundario" type="button" id="importar-botao">Importar arquivo JSON</button>
         <input type="file" id="arquivo" accept=".json,application/json" hidden>
         <button class="botao-secundario" type="button" id="esvaziar">Esvaziar acervo</button>
+      </div>
+      <div class="confirmacao" id="confirmacao" hidden>
+        <p id="texto-confirmacao"></p>
+        <div class="acoes">
+          <button class="botao" type="button" id="confirmar-importacao">Substituir o acervo</button>
+          <button class="botao-secundario" type="button" id="cancelar-importacao">Cancelar</button>
+        </div>
       </div>
       <p class="erro" id="erro-importacao" role="alert"></p>
       <details class="exportar">
@@ -524,6 +576,7 @@ input[type="search"] {
   let salvoOk = true;
   let timerEsvaziar = null;
   let confirmandoEsvaziar = false;
+  let importacaoPendente = null;
 
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
   const total = () => acervo.reduce((soma, livro) => soma + livro.quantidade, 0);
@@ -784,11 +837,70 @@ input[type="search"] {
     $('status').textContent = 'Acervo esvaziado.';
   }
 
+  function chaveDoLivro(livro) {
+    return JSON.stringify([
+      normalizar(livro.titulo).replace(/\s+/g, ' '),
+      normalizar(livro.autor).replace(/\s+/g, ' ')
+    ]);
+  }
+
+  function modoDeImportacao() {
+    return document.querySelector('input[name="modo-importacao"]:checked').value;
+  }
+
+  function mostrarConfirmacao(texto) {
+    $('texto-confirmacao').textContent = texto;
+    $('confirmacao').hidden = false;
+    $('cancelar-importacao').focus();
+  }
+
+  function limparPendencia() {
+    importacaoPendente = null;
+    $('confirmacao').hidden = true;
+  }
+
+  function acrescentarAcervo(novos) {
+    const existentes = new Set(acervo.map(chaveDoLivro));
+    const adicionados = [];
+    let ignorados = 0;
+    for (const livro of novos) {
+      const chave = chaveDoLivro(livro);
+      if (existentes.has(chave)) {
+        ignorados += 1;
+        continue;
+      }
+      existentes.add(chave);
+      adicionados.push(livro);
+    }
+    acervo = acervo.concat(adicionados);
+    ultimoNovo = null;
+    salvar();
+    renderTudo();
+    const partes = [
+      adicionados.length > 0
+        ? `${plural(adicionados.length, 'título acrescentado', 'títulos acrescentados')} ao acervo.`
+        : 'Nenhum título novo para acrescentar.'
+    ];
+    if (ignorados > 0) {
+      partes.push(`${plural(ignorados, 'título já existente foi ignorado', 'títulos já existentes foram ignorados')}.`);
+    }
+    $('status').textContent = partes.join(' ');
+  }
+
+  function substituirAcervo(novos) {
+    acervo = novos;
+    ultimoNovo = null;
+    salvar();
+    renderTudo();
+    $('status').textContent = `Acervo substituído: ${plural(novos.length, 'título', 'títulos')} do arquivo.`;
+  }
+
   async function importar(evento) {
     const arquivo = evento.target.files[0];
     evento.target.value = '';
     if (!arquivo) return;
     $('erro-importacao').textContent = '';
+    limparPendencia();
     try {
       const dados = JSON.parse(await arquivo.text());
       const resultado = validarLista(dados);
@@ -802,11 +914,16 @@ input[type="search"] {
         genero: livro.genero.trim(),
         quantidade: livro.quantidade
       }));
-      acervo = acervo.concat(novos);
-      ultimoNovo = null;
-      salvar();
-      renderTudo();
-      $('status').textContent = `${plural(novos.length, 'título importado', 'títulos importados')}. Foram acrescentados ao acervo atual.`;
+      if (modoDeImportacao() === 'substituir') {
+        if (acervo.length === 0) {
+          substituirAcervo(novos);
+        } else {
+          importacaoPendente = novos;
+          mostrarConfirmacao(`Isto troca os ${plural(acervo.length, 'título', 'títulos')} atuais por ${plural(novos.length, 'título', 'títulos')} do arquivo. Copie o JSON atual antes, se quiser guardá-lo.`);
+        }
+        return;
+      }
+      acrescentarAcervo(novos);
     } catch (erro) {
       $('erro-importacao').textContent = 'Não foi possível ler o arquivo. Confira se ele é um JSON exportado por este sistema.';
     }
@@ -835,6 +952,18 @@ input[type="search"] {
   });
   $('importar-botao').addEventListener('click', () => $('arquivo').click());
   $('arquivo').addEventListener('change', importar);
+  $('confirmar-importacao').addEventListener('click', () => {
+    const novos = importacaoPendente;
+    limparPendencia();
+    if (novos) substituirAcervo(novos);
+  });
+  $('cancelar-importacao').addEventListener('click', () => {
+    limparPendencia();
+    $('status').textContent = 'Substituição cancelada. O acervo não mudou.';
+  });
+  document.querySelectorAll('input[name="modo-importacao"]').forEach((radio) => {
+    radio.addEventListener('change', limparPendencia);
+  });
   $('esvaziar').addEventListener('click', esvaziar);
   $('copiar').addEventListener('click', copiar);
 
