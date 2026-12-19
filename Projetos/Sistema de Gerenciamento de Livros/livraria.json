@@ -1,131 +1,153 @@
 [
     {
+        "livro_id": 1,
         "titulo": "O Homem de Aço",
         "autor": "John Byrne",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 5
     },
     {
+        "livro_id": 2,
         "titulo": "Man of Steel",
         "autor": "Alan Moore",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 0
     },
     {
+        "livro_id": 3,
         "titulo": "Watchmen",
         "autor": "Alan Moore",
         "genero": "Quadrinhos / Graphic Novel",
         "quantidade": 6
     },
     {
+        "livro_id": 4,
         "titulo": "A Piada Mortal",
         "autor": "Alan Moore",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 4
     },
     {
+        "livro_id": 5,
         "titulo": "Final Crisis",
         "autor": "Grant Morrison",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 0
     },
     {
+        "livro_id": 6,
         "titulo": "Multiverso",
         "autor": "Grant Morrison",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 4
     },
     {
+        "livro_id": 7,
         "titulo": "JLA: New World Order",
         "autor": "Grant Morrison",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 0
     },
     {
+        "livro_id": 8,
         "titulo": "Crise Final",
         "autor": "Grant Morrison",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 4
     },
     {
+        "livro_id": 9,
         "titulo": "Superman: Origem Secreta",
         "autor": "Geoff Johns",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 4
     },
     {
+        "livro_id": 10,
         "titulo": "Crise Infinita",
         "autor": "Geoff Johns",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 0
     },
     {
+        "livro_id": 11,
         "titulo": "Liga da Justiça: A Guerra da Trindade",
         "autor": "Geoff Johns",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 3
     },
     {
+        "livro_id": 12,
         "titulo": "DC: Renascimento",
         "autor": "Geoff Johns",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 2
     },
     {
+        "livro_id": 13,
         "titulo": "O Reino do Amanhã",
         "autor": "Mark Waid",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 4
     },
     {
+        "livro_id": 14,
         "titulo": "Superman Birthright",
         "autor": "Geoff Johns",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 0
     },
     {
+        "livro_id": 15,
         "titulo": "Minha Vida Fora de Série",
         "autor": "Paula Pimenta",
         "genero": "Romance / Jovem Adulto",
         "quantidade": 6
     },
     {
+        "livro_id": 16,
         "titulo": "Minha Vida Fora de Série 2",
         "autor": "Paula Pimenta",
         "genero": "Romance / Jovem Adulto",
         "quantidade": 4
     },
     {
+        "livro_id": 17,
         "titulo": "Minha Vida Fora de Série 3",
         "autor": "Paula Pimenta",
         "genero": "Romance / Jovem Adulto",
         "quantidade": 5
     },
     {
+        "livro_id": 18,
         "titulo": "Minha Vida Fora de Série 4",
         "autor": "Paula Pimenta",
         "genero": "Romance / Jovem Adulto",
         "quantidade": 7
     },
     {
+        "livro_id": 23,
         "titulo": "Box Sherlock Holmes - 4 Volumes",
         "autor": "Arthur Conan Doyle",
         "genero": "Mistério / Policial",
         "quantidade": 3
     },
     {
+        "livro_id": 24,
         "titulo": "O Senhor dos Anéis - A Sociedade do Anel",
         "autor": "J. R. R. Tolkien",
         "genero": "Fantasia",
         "quantidade": 3
     },
     {
+        "livro_id": 25,
         "titulo": "O Senhor dos Anéis - As Duas Torres",
         "autor": "J. R. R. Tolkien",
         "genero": "Fantasia",
         "quantidade": 1
     },
     {
+        "livro_id": 26,
         "titulo": "O Senhor dos Anéis - O Retorno do Rei",
         "autor": "J. R. R. Tolkien",
         "genero": "Fantasia",

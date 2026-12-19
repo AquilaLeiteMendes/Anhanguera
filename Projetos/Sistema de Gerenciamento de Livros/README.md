@@ -16,6 +16,7 @@ Para abrir o painel, baixe a pasta e abra `philos.html` em um navegador.
 
 O arquivo é uma lista de objetos, um por título, em UTF-8. Cada objeto tem estes campos:
 
+- `livro_id`: número inteiro que identifica o livro na tabela `livro` do banco. Opcional: os livros cadastrados pela interface não têm esse campo;
 - `titulo`, `autor` e `genero`: texto não vazio;
 - `quantidade`: número inteiro, igual a zero ou maior.
 
@@ -24,12 +25,14 @@ Exemplo, com os dois primeiros registros:
 ```json
 [
     {
+        "livro_id": 1,
         "titulo": "O Homem de Aço",
         "autor": "John Byrne",
         "genero": "Quadrinhos / Super-heróis",
         "quantidade": 5
     },
     {
+        "livro_id": 2,
         "titulo": "Man of Steel",
         "autor": "Alan Moore",
         "genero": "Quadrinhos / Super-heróis",
