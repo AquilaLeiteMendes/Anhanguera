@@ -610,11 +610,12 @@ input[type="search"] {
         && typeof livro.titulo === 'string' && livro.titulo.trim() !== ''
         && typeof livro.autor === 'string' && livro.autor.trim() !== ''
         && typeof livro.genero === 'string' && livro.genero.trim() !== ''
-        && Number.isInteger(livro.quantidade) && livro.quantidade >= 0;
+        && Number.isInteger(livro.quantidade) && livro.quantidade >= 0
+        && (livro.livro_id === undefined || (Number.isInteger(livro.livro_id) && livro.livro_id > 0));
       if (!valido) {
         return {
           ok: false,
-          erro: `O item ${i + 1} não tem título, autor, gênero ou quantidade válidos. Nada foi importado.`
+          erro: `O item ${i + 1} não tem título, autor, gênero, quantidade ou livro_id válidos. Nada foi importado.`
         };
       }
     }
@@ -861,15 +862,18 @@ input[type="search"] {
 
   function acrescentarAcervo(novos) {
     const existentes = new Set(acervo.map(chaveDoLivro));
+    const idsExistentes = new Set(acervo.filter((livro) => livro.livro_id !== undefined).map((livro) => livro.livro_id));
     const adicionados = [];
     let ignorados = 0;
     for (const livro of novos) {
       const chave = chaveDoLivro(livro);
-      if (existentes.has(chave)) {
+      const repetido = existentes.has(chave) || (livro.livro_id !== undefined && idsExistentes.has(livro.livro_id));
+      if (repetido) {
         ignorados += 1;
         continue;
       }
       existentes.add(chave);
+      if (livro.livro_id !== undefined) idsExistentes.add(livro.livro_id);
       adicionados.push(livro);
     }
     acervo = acervo.concat(adicionados);
@@ -908,12 +912,15 @@ input[type="search"] {
         $('erro-importacao').textContent = resultado.erro;
         return;
       }
-      const novos = dados.map((livro) => ({
-        titulo: livro.titulo.trim(),
-        autor: livro.autor.trim(),
-        genero: livro.genero.trim(),
-        quantidade: livro.quantidade
-      }));
+      const novos = dados.map((livro) => {
+        const item = {};
+        if (livro.livro_id !== undefined) item.livro_id = livro.livro_id;
+        item.titulo = livro.titulo.trim();
+        item.autor = livro.autor.trim();
+        item.genero = livro.genero.trim();
+        item.quantidade = livro.quantidade;
+        return item;
+      });
       if (modoDeImportacao() === 'substituir') {
         if (acervo.length === 0) {
           substituirAcervo(novos);
