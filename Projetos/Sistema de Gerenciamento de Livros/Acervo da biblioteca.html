@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philos — Biblioteca Escolar | Painel de Gestão e Incentivo à Leitura</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================= */
+    :root {
+      --bg-canvas: #f5f7f9;
+      --bg-surface: #ffffff;
+      --border: #e5e9ef;
+      --border-soft: #eef1f6;
+
+      --teal: #1b6d66;
+      --teal-dark: #176b63;
+      --teal-hover: #145751;
+      --teal-mid-1: #478f89;
+      --teal-mid-2: #7ab0ab;
+      --teal-mid-3: #b5d3d0;
+      --teal-soft: rgba(27, 109, 102, 0.10);
+
+      --coral: #df7f62;
+      --coral-donut: #e07b5d;
+      --coral-soft: rgba(223, 127, 98, 0.14);
+      --mustard: #dca037;
+      --slate: #4f708d;
+
+      --text-primary: #1c2430;
+      --text-secondary: #4a5568;
+      --text-muted: #6e7a8a;
+
+      --pill-gray-bg: #f1f4f8;
+      --pill-green-bg: #e6f4f1;
+      --pill-green-text: #15665e;
+      --pill-coral-bg: #fdf0ec;
+      --pill-coral-text: #b8563a;
+
+      --radius-card: 14px;
+      --radius-sm: 9px;
+      --radius-pill: 999px;
+      --shadow-card: 0 1px 3px rgba(28, 36, 48, 0.04);
+      --sidebar-w: 240px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* =========================================================================
+       2. APP SHELL & SIDEBAR
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .brand-header {
+      padding: 20px 18px 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      margin-top: 2px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 16px 12px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn:hover {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background-color: var(--teal);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(27, 109, 102, 0.24);
+    }
+
+    .sidebar-footer {
+      padding: 13px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-surface);
+    }
+
+    .sidebar-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sidebar-profile-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.2;
+    }
+
+    .sidebar-profile-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-profile-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .avatar-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e3f0ee;
+      border: 1px solid #c6e0dc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 36, 48, 0.35);
+      z-index: 35;
+    }
+
+    /* =========================================================================
+       3. MAIN AREA & TOPBAR
+       ========================================================================= */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .topbar-titles h1 {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .topbar-titles p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .select-wrap .lead-icon {
+      position: absolute;
+      left: 10px;
+      width: 14px;
+      height: 14px;
+      stroke: var(--text-muted);
+      fill: none;
+      stroke-width: 1.8;
+      pointer-events: none;
+    }
+
+    .control-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 28px 7px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .control-select.has-icon {
+      padding-left: 30px;
+    }
+
+    .control-select:hover,
+    .control-select:focus {
+      border-color: var(--teal-mid-1);
+      outline: none;
+    }
+
+    .select-wrap::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      width: 6px;
+      height: 6px;
+      border-right: 1.6px solid var(--text-muted);
+      border-bottom: 1.6px solid var(--text-muted);
+      transform: rotate(45deg) translateY(-2px);
+      pointer-events: none;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-canvas);
+      border-color: #cfd6e0;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      border: 1px solid var(--teal);
+      border-radius: var(--radius-sm);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-hover);
+      border-color: var(--teal-hover);
+    }
+
+    .notif-wrap {
+      position: relative;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--coral);
+      border: 1.5px solid var(--bg-surface);
+    }
+
+    .popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 290px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: 0 10px 28px rgba(28, 36, 48, 0.12);
+      padding: 12px;
+      z-index: 50;
+      display: none;
+    }
+
+    .popover.open {
+      display: block;
+    }
+
+    .popover-header {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .popover-item {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 7px 4px;
+    }
+
+    .popover-item + .popover-item {
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .popover-item strong {
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* =========================================================================
+       4. CONTENT CANVAS & CARDS
+       ========================================================================= */
+    .content-canvas {
+      flex: 1;
+      padding: 20px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      transition: border-color 0.18s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: #d2dae4;
+    }
+
+    .kpi-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #f2f6f7;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .kpi-icon-box svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 1px 0 4px;
+    }
+
+    .kpi-value {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .kpi-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .kpi-badge.green {
+      background: var(--pill-green-bg);
+      color: var(--pill-green-text);
+    }
+
+    .kpi-badge.coral {
+      background: var(--pill-coral-bg);
+      color: var(--pill-coral-text);
+    }
+
+    .kpi-badge.gray {
+      background: var(--pill-gray-bg);
+      color: var(--text-secondary);
+    }
+
+    /* Main 2-Column Analytics Grid (~63% / ~37%) */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8.5px;
+      height: 8.5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Line/Area Chart */
+    .circulation-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-stage {
+      position: relative;
+      flex: 1;
+      min-height: 315px;
+      width: 100%;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(28, 36, 48, 0.95);
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      box-shadow: 0 8px 20px rgba(28, 36, 48, 0.18);
+      opacity: 0;
+      transform: translate(-50%, -108%);
+      transition: opacity 0.12s ease;
+      white-space: nowrap;
+      z-index: 15;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    .tooltip-title {
+      font-weight: 700;
+      color: #e5e9ef;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .tooltip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 2px;
+    }
+
+    .tooltip-row strong {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Donut Chart */
+    .donut-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-top: 4px;
+    }
+
+    .donut-wrap {
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .donut-segment {
+      transition: opacity 0.18s ease, stroke-width 0.18s ease;
+      cursor: pointer;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .donut-total {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .donut-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .donut-legend {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .donut-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .donut-legend-row:hover,
+    .donut-legend-row.highlighted {
+      background-color: var(--bg-canvas);
+    }
+
+    .donut-legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+    }
+
+    .donut-legend-pct {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Empréstimos por Etapa */
+    .stage-filter-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--pill-green-bg);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      display: none;
+      cursor: pointer;
+    }
+
+    .stage-filter-tag.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding-top: 2px;
+    }
+
+    .stage-row {
+      display: grid;
+      grid-template-columns: 98px 1fr 36px;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 6px;
+      margin: 0 -6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .stage-row:hover {
+      background-color: var(--bg-canvas);
+    }
+
+    .stage-row.active-stage {
+      background-color: var(--teal-soft);
+    }
+
+    .stage-row.dimmed {
+      opacity: 0.42;
+    }
+
+    .stage-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stage-bar-track {
+      height: 11px;
+      background: #edf1f5;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .stage-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================================
+       5. SECONDARY MODULE VIEWS (ISBN, TERMINAL, CATEGORIAS, ETC.)
+       ========================================================================= */
+    .module-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .module-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .module-header p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .form-inline {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .input-field {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      font-size: 13px;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    .isbn-result-card {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fafcfd;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .book-cover-svg {
+      width: 82px;
+      height: 112px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(28, 36, 48, 0.12);
+    }
+
+    .isbn-meta {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .isbn-meta h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .isbn-meta p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: #fafcfd;
+    }
+
+    .data-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .carousel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .carousel-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafcfd;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .carousel-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       6. FOOTER STATUS BAR & TOAST
+       ========================================================================= */
+    .status-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 11px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #fafcfd;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .footer-brand {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text-primary);
+      color: #ffffff;
+      padding: 10px 15px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(28, 36, 48, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       7. RESPONSIVE & PRINT STYLES
+       ========================================================================= */
+    @media (max-width: 1140px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+      .right-stack {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-backdrop.open {
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .topbar {
+        padding: 14px 16px;
+      }
+      .content-canvas {
+        padding: 16px;
+      }
+      .status-footer {
+        padding: 12px 16px;
+      }
+      .right-stack {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .donut-layout {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .donut-legend {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .sidebar,
+      .mobile-menu-btn,
+      .topbar-controls,
+      .toast,
+      .sidebar-backdrop {
+        display: none !important;
+      }
+      .main-area {
+        min-height: auto;
+      }
+      .topbar {
+        position: static;
+        border-bottom: 1px solid #d5dce4;
+        padding: 0 0 12px 0;
+      }
+      .content-canvas {
+        padding: 14px 0;
+      }
+      .card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #d5dce4;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .analytics-grid {
+        grid-template-columns: 1.65fr 1fr;
+      }
+      .status-footer {
+        border-top: 1px solid #d5dce4;
+        padding: 10px 0 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         LEFT SIDEBAR (240px)
+         ===================================================================== -->
+    <aside id="sidebar" class="sidebar" aria-label="Menu principal">
+      <div class="brand-header">
+        <svg class="brand-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 9.5C4 8.2 5 7.2 6.3 7.2H12.5C15.2 7.2 17.2 8.7 18 10.6C18.8 8.7 20.8 7.2 23.5 7.2H29.7C31 7.2 32 8.2 32 9.5V25.5C32 26.8 31 27.8 29.7 27.8H23.5C20.8 27.8 18.8 29 18 30.6C17.2 29 15.2 27.8 12.5 27.8H6.3C5 27.8 4 26.8 4 25.5V9.5Z" stroke="#1b6d66" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M18 10.6V30.4" stroke="#1b6d66" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M8.5 13H13.5M8.5 17.5H13.5M22.5 13H27.5M22.5 17.5H27.5" stroke="#478f89" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Philos</span>
+          <span class="brand-sub">BIBLIOTECA ESCOLAR</span>
+        </div>
+      </div>
+
+      <ul class="nav-list" id="navList">
+        <li>
+          <button class="nav-btn active" data-view="painel">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+            <span>Painel de Gestão</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="isbn">
+            <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+            <span>Catalogação (ISBN)</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="categorias">
+            <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Acervo por Categorias</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="terminal">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>Terminal de Consulta</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="carrosseis">
+            <svg viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="14" rx="2"/><path d="M2 8v8M22 8v8"/></svg>
+            <span>Carrosséis Temáticos</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="comunicacao">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Comunicação Automática</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="relatorios">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>Relatórios (Lei 14.837)</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" data-view="migracao">
+            <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span>Migração e Suporte</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-profile">
+          <div class="avatar-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8.5" r="4" fill="#1b6d66"/>
+              <path d="M4.5 20c1.2-3.8 4.2-5.5 7.5-5.5s6.3 1.7 7.5 5.5" fill="#1b6d66"/>
+            </svg>
+          </div>
+          <div class="sidebar-profile-text">
+            <span class="sidebar-profile-title">Biblioteca Escolar</span>
+            <span class="sidebar-profile-sub" id="sidebarSchoolSub">Central</span>
+          </div>
+        </div>
+        <div class="sidebar-footer-actions">
+          <button class="icon-btn" id="btnSettings" title="Definições" aria-label="Definições">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button class="icon-btn" id="btnLogout" title="Sair" aria-label="Sair">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN AREA
+         ===================================================================== -->
+    <div class="main-area">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Abrir menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="topbar-titles">
+            <h1 id="pageTitle">Painel de Gestão e Incentivo à Leitura</h1>
+            <p id="pageSubtitle">Protótipo conceitual — dados ilustrativos</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="select-wrap">
+            <select id="schoolSelect" class="control-select" aria-label="Selecionar escola">
+              <option value="all">Todas as Escolas</option>
+              <option value="paulo_freire">E.M. Paulo Freire</option>
+              <option value="monteiro_lobato">E.M. Monteiro Lobato</option>
+              <option value="cecilia_meireles">E.M. Cecília Meireles</option>
+              <option value="cora_coralina">E.M. Cora Coralina</option>
+            </select>
+          </div>
+
+          <div class="select-wrap">
+            <svg class="lead-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <select id="periodSelect" class="control-select has-icon" aria-label="Selecionar período">
+              <option value="12m">Últimos 12 meses</option>
+              <option value="6m">Últimos 6 meses</option>
+              <option value="3m">Último trimestre</option>
+            </select>
+          </div>
+
+          <button id="btnExportCsv" class="btn-outline" type="button">Exportar CSV</button>
+          <button id="btnExportPdf" class="btn-primary" type="button">Exportar PDF</button>
+
+          <div class="notif-wrap">
+            <button id="btnNotif" class="icon-btn" title="Notificações" aria-label="Notificações">
+              <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-dot"></span>
+            </button>
+            <div id="notifPopover" class="popover" role="dialog" aria-label="Notificações">
+              <div class="popover-header">
+                <span>Notificações</span>
+                <span class="kpi-badge green">3 novas</span>
+              </div>
+              <div class="popover-item">
+                <strong>Meta Lei nº 14.837/2024</strong>
+                Rede escolar atingiu 94% de integração entre acervo físico e digital.
+              </div>
+              <div class="popover-item">
+                <strong>Catalogação rápida por ISBN</strong>
+                +18% de novos títulos importados com capa automática neste mês.
+              </div>
+              <div class="popover-item">
+                <strong>Lembretes automáticos enviados</strong>
+                418 e-mails de devolução e novidades entregues aos responsáveis.
+              </div>
+            </div>
+          </div>
+
+          <div class="avatar-circle" title="Coordenação Pedagógica" aria-label="Perfil">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8.5" r="4" fill="#1b6d66"/>
+              <path d="M4.5 20c1.2-3.8 4.2-5.5 7.5-5.5s6.3 1.7 7.5 5.5" fill="#1b6d66"/>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="content-canvas">
+        <!-- VIEW 1: PAINEL DE GESTÃO -->
+        <section id="view-painel" class="view-section active">
+          <!-- 4 KPI Cards -->
+          <div class="kpi-grid">
+            <article class="card kpi-card">
+              <div class="kpi-icon-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 19V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v14"/>
+                  <path d="M9 19V6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v13"/>
+                  <path d="M14.5 6.5l3.2-.8a1 1 0 0 1 1.2.7l2.4 11.4a1 1 0 0 1-.7 1.2l-3.2.8"/>
+                  <line x1="2.5" y1="19" x2="21.5" y2="19"/>
+                </svg>
+              </div>
+              <span class="kpi-label">Acervo Catalogado</span>
+              <div class="kpi-value-row">
+                <strong class="kpi-value" id="kpiAcervo">12.480</strong>
+                <span class="kpi-unit">livros</span>
+              </div>
+              <span class="kpi-badge green" id="kpiAcervoBadge">+18% via ISBN</span>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-icon-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/>
+                  <polyline points="3 3 3 8 8 8"/>
+                  <path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/>
+                  <polyline points="21 21 21 16 16 16"/>
+                </svg>
+              </div>
+              <span class="kpi-label">Empréstimos do Mês</span>
+              <div class="kpi-value-row">
+                <strong class="kpi-value" id="kpiEmprestimos">2.145</strong>
+              </div>
+              <span class="kpi-badge coral" id="kpiEmprestimosBadge">+12% vs. mês ant.</span>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-icon-box">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="5" width="12" height="10" rx="1.5"/>
+                  <line x1="6" y1="19" x2="10" y2="19"/>
+                  <line x1="8" y1="15" x2="8" y2="19"/>
+                  <rect x="16" y="7" width="6" height="12" rx="1.2"/>
+                  <circle cx="19" cy="16.5" r="0.6" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="kpi-label">Acervo Digital e Físico</span>
+              <div class="kpi-value-row">
+                <strong class="kpi-value" id="kpiDigital">94%</strong>
+              </div>
+              <span class="kpi-badge gray" id="kpiDigitalBadge">Lei nº 14.837/2024</span>
+            </article>
+
+            <article class="card kpi-card">
+              <div class="kpi-icon-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                  <polyline points="15 14 17 16 21 12" stroke="#1b6d66" stroke-width="2"/>
+                </svg>
+              </div>
+              <span class="kpi-label">Avisos Automáticos</span>
+              <div class="kpi-value-row">
+                <strong class="kpi-value" id="kpiAvisos">418</strong>
+                <span class="kpi-unit">e-mails</span>
+              </div>
+              <span class="kpi-badge gray" id="kpiAvisosBadge">lembretes e novidades</span>
+            </article>
+          </div>
+
+          <!-- 2-Column Main Analytics Grid -->
+          <div class="analytics-grid">
+            <!-- Left: Circulação Mensal -->
+            <section class="card circulation-card">
+              <div class="card-header">
+                <h2 class="card-title">Circulação Mensal (Empréstimos e Devoluções)</h2>
+                <div class="chart-legend">
+                  <span class="legend-item">
+                    <span class="dot" style="background: var(--teal);"></span>
+                    Empréstimos
+                  </span>
+                  <span class="legend-item">
+                    <span class="dot" style="background: var(--coral);"></span>
+                    Devoluções
+                  </span>
+                </div>
+              </div>
+              <div class="chart-stage" id="lineChartStage">
+                <svg id="lineChartSvg" class="chart-svg" viewBox="0 0 720 320" preserveAspectRatio="none" role="img" aria-label="Gráfico de circulação mensal de empréstimos e devoluções"></svg>
+                <div id="chartTooltip" class="chart-tooltip"></div>
+              </div>
+            </section>
+
+            <!-- Right Column: 2 Stacked Cards -->
+            <div class="right-stack">
+              <!-- Top Right: Acervo por Categorias Coloridas -->
+              <section class="card">
+                <div class="card-header" style="margin-bottom: 10px;">
+                  <h2 class="card-title">Acervo por Categorias Coloridas</h2>
+                </div>
+                <div class="donut-layout">
+                  <div class="donut-wrap">
+                    <svg id="donutSvg" class="donut-svg" viewBox="0 0 140 140" role="img" aria-label="Acervo por categorias coloridas"></svg>
+                    <div class="donut-center">
+                      <span class="donut-total" id="donutTotal">12.480</span>
+                      <span class="donut-sub">itens totais</span>
+                    </div>
+                  </div>
+                  <div class="donut-legend" id="donutLegend"></div>
+                </div>
+              </section>
+
+              <!-- Bottom Right: Empréstimos por Etapa -->
+              <section class="card">
+                <div class="card-header" style="margin-bottom: 10px;">
+                  <h2 class="card-title">Empréstimos por Etapa</h2>
+                  <button id="clearStageBtn" class="stage-filter-tag" type="button" title="Limpar filtro de etapa">Limpar filtro ×</button>
+                </div>
+                <div class="stages-list" id="stagesList"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CATALOGAÇÃO (ISBN) -->
+        <section id="view-isbn" class="view-section">
+          <div class="card">
+            <div class="module-header">
+              <div>
+                <h2>Catalogação Rápida por ISBN</h2>
+                <p>Busque por ISBN-13 para importar metadados e capa automaticamente para o acervo escolar.</p>
+              </div>
+              <button class="btn-outline" data-back="painel" type="button">Voltar ao Painel</button>
+            </div>
+
+            <div class="quick-chips">
+              <button class="chip-btn" data-isbn="9788535914849" type="button">9788535914849 (Menino Maluquinho)</button>
+              <button class="chip-btn" data-isbn="9788525056009" type="button">9788525056009 (Reinações de Narizinho)</button>
+              <button class="chip-btn" data-isbn="9788532530783" type="button">9788532530783 (Harry Potter)</button>
+              <button class="chip-btn" data-isbn="9788508190447" type="button">9788508190447 (Ciências Naturais)</button>
+            </div>
+
+            <form id="isbnForm" class="form-inline">
+              <input id="isbnInput" class="input-field" type="text" placeholder="Digite o ISBN-13 (ex.: 9788535914849)" value="9788535914849" required />
+              <button class="btn-primary" type="submit">Buscar ISBN</button>
+            </form>
+
+            <div id="isbnPreviewContainer"></div>
+
+            <h3 style="font-size: 13.5px; margin-bottom: 10px;">Últimos títulos catalogados via ISBN</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ISBN</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Categoria</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="isbnTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: TERMINAL DE CONSULTA -->
+        <section id="view-terminal" class="view-section">
+          <div class="card">
+            <div class="module-header">
+              <div>
+                <h2>Terminal de Consulta Escolar</h2>
+                <p>Pesquisa rápida para estudantes e educadores com disponibilidade em tempo real.</p>
+              </div>
+              <button class="btn-outline" data-back="painel" type="button">Voltar ao Painel</button>
+            </div>
+
+            <div class="form-inline">
+              <input id="terminalSearch" class="input-field" type="search" placeholder="Pesquisar por título, autor ou categoria..." />
+              <select id="terminalCatFilter" class="control-select" aria-label="Filtrar categoria">
+                <option value="all">Todas as categorias</option>
+                <option value="Literatura Infantil">Literatura Infantil</option>
+                <option value="Ficção Juvenil">Ficção Juvenil</option>
+                <option value="Didáticos">Didáticos</option>
+                <option value="Acervo Digital">Acervo Digital</option>
+              </select>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Categoria</th>
+                    <th>Etapa</th>
+                    <th>Disponibilidade</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="terminalTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: MÓDULOS DINÂMICOS (CATEGORIAS, CARROSSÉIS, COMUNICAÇÃO, RELATÓRIOS, MIGRAÇÃO) -->
+        <section id="view-generic" class="view-section">
+          <div class="card">
+            <div class="module-header">
+              <div>
+                <h2 id="genericTitle">Módulo</h2>
+                <p id="genericDesc">Pré-visualização funcional do módulo.</p>
+              </div>
+              <button class="btn-outline" data-back="painel" type="button">Voltar ao Painel</button>
+            </div>
+            <div id="genericBody"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- BOTTOM STATUS FOOTER -->
+      <footer class="status-footer">
+        <div class="status-pills">
+          <span class="status-pill"><span class="status-dot"></span>100% em nuvem</span>
+          <span class="status-pill"><span class="status-dot"></span>Backup automático</span>
+          <span class="status-pill"><span class="status-dot"></span>ISBN com capa</span>
+          <span class="status-pill"><span class="status-dot"></span>Carrosséis ativos</span>
+          <span class="status-pill"><span class="status-dot"></span>Universalização 2030</span>
+        </div>
+        <div class="footer-brand">Philos · Conceito visual</div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       DATA MODEL: SCHOOLS, PERIODS, STAGES, CATALOG & ISBN MOCKS
+       ========================================================================= */
+    const MONTHS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+    const SCHOOLS = {
+      all: {
+        name: "Todas as Escolas",
+        sidebarSub: "Central",
+        acervo: 12480,
+        emprestimosMes: 2145,
+        digitalPct: 94,
+        avisos: 418,
+        emprestimos: [800, 1180, 1140, 1550, 1700, 1600, 950, 1110, 1920, 2100, 1810, 2000],
+        devolucoes:  [510,  700,  580,  850, 1210, 1110, 800,  950, 1430, 1080, 1070, 1350],
+        donut: [
+          { label: "Literatura Infantil", pct: 34, color: "#e07b5d" },
+          { label: "Ficção Juvenil",      pct: 28, color: "#196e67" },
+          { label: "Didáticos",           pct: 22, color: "#dca037" },
+          { label: "Acervo Digital",      pct: 16, color: "#4f708d" }
+        ],
+        stages: [
+          { key: "iniciais",   name: "Anos Iniciais", count: 840, color: "#196e67" },
+          { key: "finais",     name: "Anos Finais",   count: 715, color: "#478f89" },
+          { key: "medio",      name: "Ensino Médio",  count: 390, color: "#7ab0ab" },
+          { key: "educadores", name: "Educadores",    count: 200, color: "#b5d3d0" }
+        ]
+      },
+      paulo_freire: {
+        name: "E.M. Paulo Freire",
+        sidebarSub: "E.M. Paulo Freire",
+        acervo: 3820,
+        emprestimosMes: 690,
+        digitalPct: 96,
+        avisos: 132,
+        emprestimos: [260, 380, 365, 495, 545, 510, 305, 355, 615, 675, 580, 640],
+        devolucoes:  [165, 225, 185, 275, 390, 355, 255, 305, 460, 345, 340, 435],
+        donut: [
+          { label: "Literatura Infantil", pct: 38, color: "#e07b5d" },
+          { label: "Ficção Juvenil",      pct: 26, color: "#196e67" },
+          { label: "Didáticos",           pct: 20, color: "#dca037" },
+          { label: "Acervo Digital",      pct: 16, color: "#4f708d" }
+        ],
+        stages: [
+          { key: "iniciais",   name: "Anos Iniciais", count: 295, color: "#196e67" },
+          { key: "finais",     name: "Anos Finais",   count: 220, color: "#478f89" },
+          { key: "medio",      name: "Ensino Médio",  count: 115, color: "#7ab0ab" },
+          { key: "educadores", name: "Educadores",    count: 60,  color: "#b5d3d0" }
+        ]
+      },
+      monteiro_lobato: {
+        name: "E.M. Monteiro Lobato",
+        sidebarSub: "E.M. Monteiro Lobato",
+        acervo: 3290,
+        emprestimosMes: 585,
+        digitalPct: 93,
+        avisos: 114,
+        emprestimos: [215, 320, 310, 425, 465, 435, 260, 300, 520, 570, 490, 545],
+        devolucoes:  [140, 190, 160, 230, 330, 305, 220, 260, 390, 295, 290, 370],
+        donut: [
+          { label: "Literatura Infantil", pct: 40, color: "#e07b5d" },
+          { label: "Ficção Juvenil",      pct: 27, color: "#196e67" },
+          { label: "Didáticos",           pct: 19, color: "#dca037" },
+          { label: "Acervo Digital",      pct: 14, color: "#4f708d" }
+        ],
+        stages: [
+          { key: "iniciais",   name: "Anos Iniciais", count: 245, color: "#196e67" },
+          { key: "finais",     name: "Anos Finais",   count: 190, color: "#478f89" },
+          { key: "medio",      name: "Ensino Médio",  count: 98,  color: "#7ab0ab" },
+          { key: "educadores", name: "Educadores",    count: 52,  color: "#b5d3d0" }
+        ]
+      },
+      cecilia_meireles: {
+        name: "E.M. Cecília Meireles",
+        sidebarSub: "E.M. Cecília Meireles",
+        acervo: 2940,
+        emprestimosMes: 495,
+        digitalPct: 95,
+        avisos: 96,
+        emprestimos: [185, 275, 265, 355, 390, 370, 220, 255, 445, 485, 420, 460],
+        devolucoes:  [118, 160, 135, 195, 280, 255, 185, 220, 330, 250, 245, 310],
+        donut: [
+          { label: "Literatura Infantil", pct: 30, color: "#e07b5d" },
+          { label: "Ficção Juvenil",      pct: 31, color: "#196e67" },
+          { label: "Didáticos",           pct: 22, color: "#dca037" },
+          { label: "Acervo Digital",      pct: 17, color: "#4f708d" }
+        ],
+        stages: [
+          { key: "iniciais",   name: "Anos Iniciais", count: 175, color: "#196e67" },
+          { key: "finais",     name: "Anos Finais",   count: 170, color: "#478f89" },
+          { key: "medio",      name: "Ensino Médio",  count: 102, color: "#7ab0ab" },
+          { key: "educadores", name: "Educadores",    count: 48,  color: "#b5d3d0" }
+        ]
+      },
+      cora_coralina: {
+        name: "E.M. Cora Coralina",
+        sidebarSub: "E.M. Cora Coralina",
+        acervo: 2430,
+        emprestimosMes: 375,
+        digitalPct: 91,
+        avisos: 76,
+        emprestimos: [140, 205, 200, 275, 300, 285, 165, 200, 340, 370, 320, 355],
+        devolucoes:  [87,  125, 100, 150, 210, 195, 140, 165, 250, 190, 195, 235],
+        donut: [
+          { label: "Literatura Infantil", pct: 28, color: "#e07b5d" },
+          { label: "Ficção Juvenil",      pct: 28, color: "#196e67" },
+          { label: "Didáticos",           pct: 27, color: "#dca037" },
+          { label: "Acervo Digital",      pct: 17, color: "#4f708d" }
+        ],
+        stages: [
+          { key: "iniciais",   name: "Anos Iniciais", count: 125, color: "#196e67" },
+          { key: "finais",     name: "Anos Finais",   count: 135, color: "#478f89" },
+          { key: "medio",      name: "Ensino Médio",  count: 75,  color: "#7ab0ab" },
+          { key: "educadores", name: "Educadores",    count: 40,  color: "#b5d3d0" }
+        ]
+      }
+    };
+
+    const PERIODS = {
+      "12m": { count: 12, label: "Últimos 12 meses", scale: 1.0 },
+      "6m":  { count: 6,  label: "Últimos 6 meses",  scale: 0.92 },
+      "3m":  { count: 3,  label: "Último trimestre", scale: 0.85 }
+    };
+
+    const ISBN_DB = {
+      "9788535914849": {
+        isbn: "9788535914849",
+        titulo: "O Menino Maluquinho",
+        autor: "Ziraldo",
+        categoria: "Literatura Infantil",
+        etapa: "Anos Iniciais",
+        cor: "#e07b5d"
+      },
+      "9788525056009": {
+        isbn: "9788525056009",
+        titulo: "Reinações de Narizinho",
+        autor: "Monteiro Lobato",
+        categoria: "Literatura Infantil",
+        etapa: "Anos Iniciais",
+        cor: "#dca037"
+      },
+      "9788532530783": {
+        isbn: "9788532530783",
+        titulo: "Harry Potter e a Pedra Filosofal",
+        autor: "J. K. Rowling",
+        categoria: "Ficção Juvenil",
+        etapa: "Anos Finais",
+        cor: "#196e67"
+      },
+      "9788508190447": {
+        isbn: "9788508190447",
+        titulo: "Ciências Naturais no Cotidiano",
+        autor: "Eduardo Leite do Canto",
+        categoria: "Didáticos",
+        etapa: "Ensino Médio",
+        cor: "#4f708d"
+      }
+    };
+
+    const CATALOGO_LIVROS = [
+      { isbn: "9788535914849", titulo: "O Menino Maluquinho", autor: "Ziraldo", categoria: "Literatura Infantil", etapa: "Anos Iniciais", status: "Disponível" },
+      { isbn: "9788525056009", titulo: "Reinações de Narizinho", autor: "Monteiro Lobato", categoria: "Literatura Infantil", etapa: "Anos Iniciais", status: "Disponível" },
+      { isbn: "9788532530783", titulo: "Harry Potter e a Pedra Filosofal", autor: "J. K. Rowling", categoria: "Ficção Juvenil", etapa: "Anos Finais", status: "Emprestado" },
+      { isbn: "9788508190447", titulo: "Ciências Naturais no Cotidiano", autor: "Eduardo Leite do Canto", categoria: "Didáticos", etapa: "Ensino Médio", status: "Disponível" },
+      { isbn: "9788574066707", titulo: "Ou Isto ou Aquilo", autor: "Cecília Meireles", categoria: "Literatura Infantil", etapa: "Anos Iniciais", status: "Disponível" },
+      { isbn: "9788520938843", titulo: "Extraordinário", autor: "R. J. Palacio", categoria: "Ficção Juvenil", etapa: "Anos Finais", status: "Disponível" },
+      { isbn: "9788595081512", titulo: "O Pequeno Príncipe (E-book)", autor: "Antoine de Saint-Exupéry", categoria: "Acervo Digital", etapa: "Anos Iniciais", status: "Disponível" }
+    ];
+
+    /* =========================================================================
+       STATE & HELPERS
+       ========================================================================= */
+    const state = {
+      school: "all",
+      period: "12m",
+      stage: null,
+      view: "painel",
+      addedBooks: 0
+    };
+
+    const fmtInt = (n) => Math.round(n).toLocaleString("pt-BR");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function getStageFactor(schoolData) {
+      if (!state.stage) return 1;
+      const total = schoolData.stages.reduce((acc, s) => acc + s.count, 0);
+      const found = schoolData.stages.find((s) => s.key === state.stage);
+      return found && total > 0 ? found.count / total : 1;
+    }
+
+    /* =========================================================================
+       RENDER KPIs
+       ========================================================================= */
+    function renderKPIs() {
+      const data = SCHOOLS[state.school];
+      const period = PERIODS[state.period];
+      const stageFactor = getStageFactor(data);
+
+      const acervo = data.acervo + state.addedBooks;
+      const emprestimos = Math.round(data.emprestimosMes * period.scale * stageFactor);
+      const avisos = Math.round(data.avisos * period.scale * (state.stage ? Math.max(0.25, stageFactor) : 1));
+
+      document.getElementById("kpiAcervo").textContent = fmtInt(acervo);
+      document.getElementById("kpiEmprestimos").textContent = fmtInt(emprestimos);
+      document.getElementById("kpiDigital").textContent = `${data.digitalPct}%`;
+      document.getElementById("kpiAvisos").textContent = fmtInt(avisos);
+      document.getElementById("sidebarSchoolSub").textContent = data.sidebarSub;
+    }
+
+    /* =========================================================================
+       RENDER SMOOTH BÉZIER SVG LINE/AREA CHART
+       ========================================================================= */
+    function buildSmoothPath(points) {
+      if (!points.length) return "";
+      if (points.length === 1) return `M ${points[0].x} ${points[0].y}`;
+      let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[i === 0 ? i : i - 1];
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const p3 = points[i + 2 < points.length ? i + 2 : i + 1];
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+        d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function renderLineChart() {
+      const svg = document.getElementById("lineChartSvg");
+      const tooltip = document.getElementById("chartTooltip");
+      const data = SCHOOLS[state.school];
+      const count = PERIODS[state.period].count;
+      const stageFactor = getStageFactor(data);
+
+      const months = MONTHS.slice(12 - count);
+      const emp = data.emprestimos.slice(12 - count).map((v) => Math.round(v * stageFactor));
+      const dev = data.devolucoes.slice(12 - count).map((v) => Math.round(v * stageFactor));
+
+      const W = 720, H = 315;
+      const padL = 48, padR = 20, padT = 16, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const rawMax = Math.max(...emp, ...dev, 100);
+      const maxY = (state.school === "all" && !state.stage) ? 2500 : Math.ceil(rawMax / 250) * 250;
+      const ticks = 5;
+
+      const xFor = (i) => count === 1 ? padL + plotW / 2 : padL + (i / (count - 1)) * plotW;
+      const yFor = (v) => padT + plotH - (v / maxY) * plotH;
+
+      const empPts = emp.map((v, i) => ({ x: xFor(i), y: yFor(v), v }));
+      const devPts = dev.map((v, i) => ({ x: xFor(i), y: yFor(v), v }));
+
+      const empLine = buildSmoothPath(empPts);
+      const devLine = buildSmoothPath(devPts);
+      const baseY = (padT + plotH).toFixed(1);
+
+      const empArea = `${empLine} L ${empPts[empPts.length - 1].x.toFixed(1)} ${baseY} L ${empPts[0].x.toFixed(1)} ${baseY} Z`;
+      const devArea = `${devLine} L ${devPts[devPts.length - 1].x.toFixed(1)} ${baseY} L ${devPts[0].x.toFixed(1)} ${baseY} Z`;
+
+      let gridHtml = "";
+      for (let t = 0; t <= ticks; t++) {
+        const val = (maxY / ticks) * t;
+        const y = yFor(val).toFixed(1);
+        gridHtml += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${t === 0 ? "#dfe5ed" : "#eef2f6"}" stroke-width="1"/>
+          <text x="${padL - 10}" y="${Number(y) + 4}" text-anchor="end" font-size="10.5" fill="#7c8798">${fmtInt(val)}</text>
+        `;
+      }
+
+      const xLabelsHtml = months.map((m, i) =>
+        `<text x="${xFor(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#6e7a8a">${m}</text>`
+      ).join("");
+
+      const dotsHtml = [
+        ...empPts.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.3" fill="#1b6d66" stroke="#ffffff" stroke-width="2"/>`),
+        ...devPts.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.3" fill="#df7f62" stroke="#ffffff" stroke-width="2"/>`)
+      ].join("");
+
+      const colW = plotW / Math.max(count - 1, 1);
+      const hoverZones = months.map((_, i) => {
+        const cx = xFor(i);
+        const rx = Math.max(padL, cx - colW / 2);
+        const rw = Math.min(W - padR - rx, colW);
+        return `<rect x="${rx.toFixed(1)}" y="${padT}" width="${rw.toFixed(1)}" height="${plotH}" fill="transparent" class="hover-col" data-idx="${i}" style="cursor:pointer"/>`;
+      }).join("");
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="gradTeal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1b6d66" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#1b6d66" stop-opacity="0.01"/>
+          </linearGradient>
+          <linearGradient id="gradCoral" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#df7f62" stop-opacity="0.20"/>
+            <stop offset="100%" stop-color="#df7f62" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        ${xLabelsHtml}
+        <path d="${empArea}" fill="url(#gradTeal)"/>
+        <path d="${devArea}" fill="url(#gradCoral)"/>
+        <path d="${empLine}" fill="none" stroke="#1b6d66" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="${devLine}" fill="none" stroke="#df7f62" stroke-width="2.4" stroke-linecap="round"/>
+        <line id="hoverGuide" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#c8d1dc" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
+        ${dotsHtml}
+        ${hoverZones}
+      `;
+
+      const guide = svg.querySelector("#hoverGuide");
+      svg.querySelectorAll(".hover-col").forEach((rect) => {
+        rect.addEventListener("mouseenter", () => {
+          const idx = Number(rect.dataset.idx);
+          const x = xFor(idx);
+          const yTop = Math.min(empPts[idx].y, devPts[idx].y);
+          guide.setAttribute("x1", x);
+          guide.setAttribute("x2", x);
+          guide.setAttribute("opacity", "1");
+
+          const stageLabel = state.stage
+            ? ` • ${data.stages.find((s) => s.key === state.stage).name}`
+            : "";
+
+          tooltip.innerHTML = `
+            <div class="tooltip-title">${months[idx]} — ${data.name}${stageLabel}</div>
+            <div class="tooltip-row"><span>Empréstimos</span><strong>${fmtInt(emp[idx])}</strong></div>
+            <div class="tooltip-row"><span>Devoluções</span><strong>${fmtInt(dev[idx])}</strong></div>
+          `;
+          tooltip.style.left = `${Math.min(Math.max((x / W) * 100, 14), 86)}%`;
+          tooltip.style.top = `${Math.max((yTop / H) * 100, 18)}%`;
+          tooltip.classList.add("visible");
+        });
+      });
+
+      svg.addEventListener("mouseleave", () => {
+        guide.setAttribute("opacity", "0");
+        tooltip.classList.remove("visible");
+      });
+    }
+
+    /* =========================================================================
+       RENDER DONUT CHART (ACERVO POR CATEGORIAS COLORIDAS)
+       ========================================================================= */
+    function renderDonut() {
+      const svg = document.getElementById("donutSvg");
+      const legend = document.getElementById("donutLegend");
+      const data = SCHOOLS[state.school];
+      const segments = data.donut;
+
+      document.getElementById("donutTotal").textContent = fmtInt(data.acervo + state.addedBooks);
+
+      const cx = 70, cy = 70, r = 50;
+      const circumference = 2 * Math.PI * r;
+      const gap = 3.2;
+      let offset = 0;
+
+      svg.innerHTML = segments.map((seg, idx) => {
+        const segLen = (seg.pct / 100) * circumference;
+        const dash = Math.max(segLen - gap, 1);
+        const html = `
+          <circle
+            class="donut-segment"
+            data-idx="${idx}"
+            cx="${cx}" cy="${cy}" r="${r}"
+            fill="none"
+            stroke="${seg.color}"
+            stroke-width="21"
+            stroke-dasharray="${dash.toFixed(2)} ${(circumference - dash).toFixed(2)}"
+            stroke-dashoffset="${(-offset).toFixed(2)}"
+            transform="rotate(-90 ${cx} ${cy})"
+          />
+        `;
+        offset += segLen;
+        return html;
+      }).join("");
+
+      legend.innerHTML = segments.map((seg, idx) => `
+        <div class="donut-legend-row" data-idx="${idx}">
+          <span class="donut-legend-left">
+            <span class="dot" style="background:${seg.color};"></span>
+            <span>${seg.label}</span>
+          </span>
+          <span class="donut-legend-pct">${seg.pct}%</span>
+        </div>
+      `).join("");
+
+      const highlight = (activeIdx) => {
+        svg.querySelectorAll(".donut-segment").forEach((el, i) => {
+          el.style.opacity = activeIdx === null || i === activeIdx ? "1" : "0.35";
+          el.setAttribute("stroke-width", i === activeIdx ? "24" : "21");
+        });
+        legend.querySelectorAll(".donut-legend-row").forEach((el, i) => {
+          el.classList.toggle("highlighted", i === activeIdx);
+        });
+      };
+
+      svg.querySelectorAll(".donut-segment").forEach((el) => {
+        el.addEventListener("mouseenter", () => highlight(Number(el.dataset.idx)));
+        el.addEventListener("mouseleave", () => highlight(null));
+      });
+      legend.querySelectorAll(".donut-legend-row").forEach((el) => {
+        el.addEventListener("mouseenter", () => highlight(Number(el.dataset.idx)));
+        el.addEventListener("mouseleave", () => highlight(null));
+      });
+    }
+
+    /* =========================================================================
+       RENDER HORIZONTAL STAGE BARS (EMPRÉSTIMOS POR ETAPA)
+       ========================================================================= */
+    function renderStages() {
+      const container = document.getElementById("stagesList");
+      const clearBtn = document.getElementById("clearStageBtn");
+      const data = SCHOOLS[state.school];
+      const scale = PERIODS[state.period].scale;
+
+      clearBtn.classList.toggle("visible", Boolean(state.stage));
+      const maxVal = Math.max(...data.stages.map((s) => Math.round(s.count * scale)));
+
+      container.innerHTML = data.stages.map((s) => {
+        const val = Math.round(s.count * scale);
+        const pct = Math.max((val / maxVal) * 100, 10);
+        const isSelected = state.stage === s.key;
+        const isDimmed = state.stage && !isSelected;
+
+        return `
+          <div class="stage-row ${isSelected ? "active-stage" : ""} ${isDimmed ? "dimmed" : ""}" data-stage="${s.key}" role="button" tabindex="0" title="Clique para filtrar por ${s.name}">
+            <span class="stage-name">${s.name}</span>
+            <div class="stage-bar-track">
+              <div class="stage-bar-fill" style="width:${pct.toFixed(1)}%; background:${s.color};"></div>
+            </div>
+            <span class="stage-count">${fmtInt(val)}</span>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".stage-row").forEach((row) => {
+        const toggle = () => {
+          const key = row.dataset.stage;
+          state.stage = state.stage === key ? null : key;
+          renderDashboard();
+        };
+        row.addEventListener("click", toggle);
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+    }
+
+    function renderDashboard() {
+      renderKPIs();
+      renderLineChart();
+      renderDonut();
+      renderStages();
+    }
+
+    /* =========================================================================
+       MODULE 2: CATALOGAÇÃO (ISBN)
+       ========================================================================= */
+    function renderIsbnTable() {
+      const tbody = document.getElementById("isbnTableBody");
+      tbody.innerHTML = CATALOGO_LIVROS.slice(0, 8).map((item) => `
+        <tr>
+          <td><code>${item.isbn}</code></td>
+          <td><strong>${item.titulo}</strong></td>
+          <td>${item.autor}</td>
+          <td>${item.categoria}</td>
+          <td><span class="kpi-badge green">Catalogado</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function showIsbnResult(isbnRaw) {
+      const clean = isbnRaw.replace(/\D/g, "");
+      const book = ISBN_DB[clean] || {
+        isbn: clean || "9788500000001",
+        titulo: "Leitura e Descoberta na Escola",
+        autor: "Autoria Coletiva Pedagógica",
+        categoria: "Literatura Infantil",
+        etapa: "Anos Iniciais",
+        cor: "#1b6d66"
+      };
+
+      const container = document.getElementById("isbnPreviewContainer");
+      container.innerHTML = `
+        <div class="isbn-result-card">
+          <svg class="book-cover-svg" viewBox="0 0 82 112" xmlns="http://www.w3.org/2000/svg">
+            <rect width="82" height="112" rx="6" fill="${book.cor}"/>
+            <rect x="8" y="0" width="5" height="112" fill="rgba(0,0,0,0.14)"/>
+            <rect x="18" y="18" width="52" height="6" rx="3" fill="rgba(255,255,255,0.85)"/>
+            <rect x="18" y="29" width="38" height="5" rx="2.5" fill="rgba(255,255,255,0.65)"/>
+            <circle cx="48" cy="70" r="16" fill="rgba(255,255,255,0.2)"/>
+            <rect x="18" y="96" width="46" height="4" rx="2" fill="rgba(255,255,255,0.75)"/>
+          </svg>
+          <div class="isbn-meta">
+            <h3>${book.titulo}</h3>
+            <p><strong>Autor:</strong> ${book.autor} • <strong>ISBN:</strong> ${book.isbn}<br/>
+            <strong>Categoria:</strong> ${book.categoria} • <strong>Etapa:</strong> ${book.etapa}</p>
+            <button id="btnAddIsbnBook" class="btn-primary" type="button">+ Adicionar ao Catálogo</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btnAddIsbnBook").addEventListener("click", () => {
+        CATALOGO_LIVROS.unshift({
+          isbn: book.isbn,
+          titulo: book.titulo,
+          autor: book.autor,
+          categoria: book.categoria,
+          etapa: book.etapa,
+          status: "Disponível"
+        });
+        state.addedBooks += 1;
+        renderIsbnTable();
+        renderTerminalTable();
+        renderDashboard();
+        showToast(`"${book.titulo}" adicionado ao acervo escolar!`);
+      });
+    }
+
+    /* =========================================================================
+       MODULE 4: TERMINAL DE CONSULTA
+       ========================================================================= */
+    function renderTerminalTable() {
+      const q = document.getElementById("terminalSearch").value.trim().toLowerCase();
+      const cat = document.getElementById("terminalCatFilter").value;
+      const tbody = document.getElementById("terminalTableBody");
+
+      const filtered = CATALOGO_LIVROS.filter((b) => {
+        const matchText = !q || b.titulo.toLowerCase().includes(q) || b.autor.toLowerCase().includes(q) || b.categoria.toLowerCase().includes(q);
+        const matchCat = cat === "all" || b.categoria === cat;
+        return matchText && matchCat;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px;">Nenhum título encontrado para os filtros aplicados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((b, idx) => `
+        <tr>
+          <td><strong>${b.titulo}</strong></td>
+          <td>${b.autor}</td>
+          <td>${b.categoria}</td>
+          <td>${b.etapa}</td>
+          <td><span class="kpi-badge ${b.status === "Disponível" ? "green" : "coral"}">${b.status}</span></td>
+          <td><button class="btn-outline" data-reserve="${idx}" style="padding:4px 10px;font-size:11.5px;">Reservar</button></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("button[data-reserve]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.dataset.reserve)];
+          showToast(`Reserva registrada para "${item.titulo}".`);
+        });
+      });
+    }
+
+    /* =========================================================================
+       GENERIC MODULE PREVIEWS
+       ========================================================================= */
+    const GENERIC_MODULES = {
+      categorias: {
+        title: "Acervo por Categorias",
+        desc: "Distribuição detalhada por etiquetas coloridas para sinalização infantil e juvenil.",
+        html: () => `
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Cor / Categoria</th><th>Participação</th><th>Exemplares</th><th>Etapa Principal</th></tr></thead>
+              <tbody>
+                <tr><td><span class="dot" style="display:inline-block;background:#e07b5d;margin-right:6px;"></span><strong>Literatura Infantil</strong></td><td>34%</td><td>4.243</td><td>Anos Iniciais</td></tr>
+                <tr><td><span class="dot" style="display:inline-block;background:#196e67;margin-right:6px;"></span><strong>Ficção Juvenil</strong></td><td>28%</td><td>3.494</td><td>Anos Finais</td></tr>
+                <tr><td><span class="dot" style="display:inline-block;background:#dca037;margin-right:6px;"></span><strong>Didáticos</strong></td><td>22%</td><td>2.746</td><td>Ensino Médio</td></tr>
+                <tr><td><span class="dot" style="display:inline-block;background:#4f708d;margin-right:6px;"></span><strong>Acervo Digital</strong></td><td>16%</td><td>1.997</td><td>Todas as etapas</td></tr>
+              </tbody>
+            </table>
+          </div>`
+      },
+      carrosseis: {
+        title: "Carrosséis Temáticos",
+        desc: "Vitrines ativas no Terminal de Consulta para incentivo à leitura.",
+        html: () => `
+          <div class="carousel-grid">
+            <div class="carousel-item">
+              <span class="carousel-tag" style="background:#e07b5d;">Anos Iniciais</span>
+              <strong>Aventuras Ilustradas</strong>
+              <span style="font-size:12px;color:var(--text-muted);">32 títulos em destaque • 410 cliques/mês</span>
+            </div>
+            <div class="carousel-item">
+              <span class="carousel-tag" style="background:#196e67;">Anos Finais</span>
+              <strong>Clássicos Brasileiros</strong>
+              <span style="font-size:12px;color:var(--text-muted);">24 títulos em destaque • 318 cliques/mês</span>
+            </div>
+            <div class="carousel-item">
+              <span class="carousel-tag" style="background:#dca037;">Ensino Médio</span>
+              <strong>Preparatório ENEM &amp; Vestibular</strong>
+              <span style="font-size:12px;color:var(--text-muted);">45 títulos em destaque • 512 cliques/mês</span>
+            </div>
+            <div class="carousel-item">
+              <span class="carousel-tag" style="background:#4f708d;">Acervo Digital</span>
+              <strong>E-books para Leitura em Casa</strong>
+              <span style="font-size:12px;color:var(--text-muted);">60 títulos em destaque • 289 cliques/mês</span>
+            </div>
+          </div>`
+      },
+      comunicacao: {
+        title: "Comunicação Automática",
+        desc: "Disparos programados de lembretes de devolução e novidades literárias.",
+        html: () => `
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Regra Automática</th><th>Público</th><th>Envios no Mês</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Lembrete de devolução (48h antes)</td><td>Estudantes e Responsáveis</td><td>246 e-mails</td><td><span class="kpi-badge green">Ativa</span></td></tr>
+                <tr><td>Aviso de reserva disponível</td><td>Estudantes</td><td>98 e-mails</td><td><span class="kpi-badge green">Ativa</span></td></tr>
+                <tr><td>Boletim mensal de novidades ISBN</td><td>Educadores</td><td>74 e-mails</td><td><span class="kpi-badge green">Ativa</span></td></tr>
+              </tbody>
+            </table>
+          </div>`
+      },
+      relatorios: {
+        title: "Relatórios (Lei 14.837/2024)",
+        desc: "Acompanhamento da Política Nacional de Universalização das Bibliotecas Escolares (meta 2030).",
+        html: () => `
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Indicador Legal</th><th>Situação Atual</th><th>Meta 2030</th><th>Conformidade</th></tr></thead>
+              <tbody>
+                <tr><td>Acervo mínimo por estudante matriculado</td><td>4,2 livros/aluno</td><td>4,0 livros/aluno</td><td><span class="kpi-badge green">Atendido</span></td></tr>
+                <tr><td>Integração Acervo Físico + Digital</td><td>94% da rede</td><td>100% da rede</td><td><span class="kpi-badge green">Em avanço</span></td></tr>
+                <tr><td>Bibliotecário responsável por polo</td><td>4 de 4 polos</td><td>100% dos polos</td><td><span class="kpi-badge green">Atendido</span></td></tr>
+              </tbody>
+            </table>
+          </div>`
+      },
+      migracao: {
+        title: "Migração e Suporte",
+        desc: "Ferramentas de importação de planilhas, backup automático em nuvem e atendimento.",
+        html: () => `
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Serviço</th><th>Detalhes</th><th>Última Verificação</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>Backup Automático em Nuvem</td><td>Cópia incremental diária criptografada</td><td>Hoje, 03:00</td><td><span class="kpi-badge green">Saudável</span></td></tr>
+                <tr><td>Importação CSV / MARC 21</td><td>Assistente pronto para novas escolas</td><td>Disponível</td><td><span class="kpi-badge green">Ativo</span></td></tr>
+                <tr><td>Suporte Pedagógico Philos</td><td>Atendimento em horário escolar</td><td>Online agora</td><td><span class="kpi-badge green">Operacional</span></td></tr>
+              </tbody>
+            </table>
+          </div>`
+      }
+    };
+
+    /* =========================================================================
+       NAVIGATION & CSV/PDF EXPORT
+       ========================================================================= */
+    function switchView(viewKey) {
+      state.view = viewKey;
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewKey);
+      });
+
+      document.querySelectorAll(".view-section").forEach((sec) => sec.classList.remove("active"));
+
+      if (viewKey === "painel") {
+        document.getElementById("view-painel").classList.add("active");
+        document.getElementById("pageTitle").textContent = "Painel de Gestão e Incentivo à Leitura";
+        document.getElementById("pageSubtitle").textContent = "Protótipo conceitual — dados ilustrativos";
+      } else if (viewKey === "isbn") {
+        document.getElementById("view-isbn").classList.add("active");
+        document.getElementById("pageTitle").textContent = "Catalogação (ISBN)";
+        document.getElementById("pageSubtitle").textContent = "Importação automática de capa e metadados bibliográficos";
+      } else if (viewKey === "terminal") {
+        document.getElementById("view-terminal").classList.add("active");
+        document.getElementById("pageTitle").textContent = "Terminal de Consulta";
+        document.getElementById("pageSubtitle").textContent = "Pesquisa rápida no acervo escolar";
+      } else if (GENERIC_MODULES[viewKey]) {
+        const mod = GENERIC_MODULES[viewKey];
+        document.getElementById("view-generic").classList.add("active");
+        document.getElementById("pageTitle").textContent = mod.title;
+        document.getElementById("pageSubtitle").textContent = mod.desc;
+        document.getElementById("genericTitle").textContent = mod.title;
+        document.getElementById("genericDesc").textContent = mod.desc;
+        document.getElementById("genericBody").innerHTML = mod.html();
+      }
+
+      closeMobileSidebar();
+    }
+
+    function exportCsv() {
+      const data = SCHOOLS[state.school];
+      const period = PERIODS[state.period];
+      const stageFactor = getStageFactor(data);
+      const months = MONTHS.slice(12 - period.count);
+      const emp = data.emprestimos.slice(12 - period.count).map((v) => Math.round(v * stageFactor));
+      const dev = data.devolucoes.slice(12 - period.count).map((v) => Math.round(v * stageFactor));
+
+      const rows = [
+        ["Philos — Biblioteca Escolar (Relatório de Gestão)"],
+        ["Escola", data.name],
+        ["Período", period.label],
+        ["Etapa Filtrada", state.stage ? data.stages.find((s) => s.key === state.stage).name : "Todas"],
+        [],
+        ["Indicador", "Valor"],
+        ["Acervo Catalogado", data.acervo + state.addedBooks],
+        ["Empréstimos do Mês", Math.round(data.emprestimosMes * period.scale * stageFactor)],
+        ["Acervo Digital e Físico (%)", data.digitalPct + "%"],
+        ["Avisos Automáticos (e-mails)", Math.round(data.avisos * period.scale)],
+        [],
+        ["Mês", "Empréstimos", "Devoluções"],
+        ...months.map((m, i) => [m, emp[i], dev[i]])
+      ];
+
+      const csv = "\uFEFF" + rows.map((r) => r.join(";")).join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `philos_biblioteca_${state.school}_${state.period}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Relatório CSV transferido com sucesso.");
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("sidebarBackdrop");
+
+    function closeMobileSidebar() {
+      sidebar.classList.remove("open");
+      backdrop.classList.remove("open");
+    }
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      backdrop.classList.toggle("open");
+    });
+    backdrop.addEventListener("click", closeMobileSidebar);
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.querySelectorAll("button[data-back='painel']").forEach((btn) => {
+      btn.addEventListener("click", () => switchView("painel"));
+    });
+
+    document.getElementById("schoolSelect").addEventListener("change", (e) => {
+      state.school = e.target.value;
+      renderDashboard();
+    });
+
+    document.getElementById("periodSelect").addEventListener("change", (e) => {
+      state.period = e.target.value;
+      renderDashboard();
+    });
+
+    document.getElementById("clearStageBtn").addEventListener("click", () => {
+      state.stage = null;
+      renderDashboard();
+    });
+
+    document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+    document.getElementById("btnExportPdf").addEventListener("click", () => window.print());
+
+    const notifBtn = document.getElementById("btnNotif");
+    const notifPopover = document.getElementById("notifPopover");
+    notifBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      notifPopover.classList.toggle("open");
+    });
+    document.addEventListener("click", (e) => {
+      if (!notifPopover.contains(e.target) && e.target !== notifBtn) {
+        notifPopover.classList.remove("open");
+      }
+    });
+
+    document.getElementById("btnSettings").addEventListener("click", () => {
+      showToast("Definições da rede escolar disponíveis para administradores.");
+    });
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      showToast("Sessão ativa em modo protótipo conceitual.");
+    });
+
+    // ISBN Form & Quick Chips
+    document.getElementById("isbnForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      showIsbnResult(document.getElementById("isbnInput").value);
+    });
+    document.querySelectorAll(".chip-btn[data-isbn]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = chip.dataset.isbn;
+        document.getElementById("isbnInput").value = val;
+        showIsbnResult(val);
+      });
+    });
+
+    // Terminal Search
+    document.getElementById("terminalSearch").addEventListener("input", renderTerminalTable);
+    document.getElementById("terminalCatFilter").addEventListener("change", renderTerminalTable);
+
+    // Boot
+    renderDashboard();
+    renderIsbnTable();
+    showIsbnResult("9788535914849");
+    renderTerminalTable();
+  </script>
+</body>
+</html>
