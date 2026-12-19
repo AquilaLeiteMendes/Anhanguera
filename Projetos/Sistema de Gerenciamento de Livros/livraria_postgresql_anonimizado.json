@@ -1,0 +1,1690 @@
+{
+  "metadata": {
+    "origem": "livraria_postgresql_2.sql",
+    "formato": "JSON relacional completo + vistas analíticas",
+    "total_tabelas": 10,
+    "total_registros": 231,
+    "totais_financeiros": {
+      "qtd_compras": 67,
+      "receita_total": 3808.5,
+      "custo_total": 1648.2,
+      "lucro_bruto": 2160.3,
+      "margem_pct": 56.72
+    },
+    "anonimizacao": "CPF, nome, e-mail, telefone e endereço dos clientes substituídos por cliente_id. Demais dados sem alteração."
+  },
+  "tabelas": {
+    "paiseditora": [
+      {
+        "pais_id": 1,
+        "nome_pais": "Brasil"
+      },
+      {
+        "pais_id": 2,
+        "nome_pais": "Estados Unidos da América"
+      },
+      {
+        "pais_id": 3,
+        "nome_pais": "Alemanha"
+      },
+      {
+        "pais_id": 4,
+        "nome_pais": "Itália"
+      }
+    ],
+    "editora": [
+      {
+        "editora_id": 1,
+        "nome_editora": "Panini Comics Brasil",
+        "pais_id": 1
+      },
+      {
+        "editora_id": 2,
+        "nome_editora": "DC Comics",
+        "pais_id": 2
+      },
+      {
+        "editora_id": 5,
+        "nome_editora": "Editora Gutenberg",
+        "pais_id": 1
+      },
+      {
+        "editora_id": 6,
+        "nome_editora": "Editora Cia dos Livros",
+        "pais_id": 1
+      },
+      {
+        "editora_id": 8,
+        "nome_editora": "Editora HarperCollins Brasil",
+        "pais_id": 1
+      },
+      {
+        "editora_id": 10,
+        "nome_editora": "Editora Martins Fontes",
+        "pais_id": 1
+      }
+    ],
+    "autores": [
+      {
+        "autor_id": 1,
+        "nome_autor": "John Byrne"
+      },
+      {
+        "autor_id": 2,
+        "nome_autor": "Alan Moore"
+      },
+      {
+        "autor_id": 3,
+        "nome_autor": "Grant Morrison"
+      },
+      {
+        "autor_id": 4,
+        "nome_autor": "Geoff Johns"
+      },
+      {
+        "autor_id": 5,
+        "nome_autor": "Mark Waid"
+      },
+      {
+        "autor_id": 6,
+        "nome_autor": "Paula Pimenta"
+      },
+      {
+        "autor_id": 7,
+        "nome_autor": "Cornelia Funke"
+      },
+      {
+        "autor_id": 8,
+        "nome_autor": "Agatha Christie"
+      },
+      {
+        "autor_id": 9,
+        "nome_autor": "Arthur Conan Doyle"
+      },
+      {
+        "autor_id": 10,
+        "nome_autor": "J. R. R. Tolkien"
+      },
+      {
+        "autor_id": 12,
+        "nome_autor": "J. K. Rowling"
+      }
+    ],
+    "acabamento": [
+      {
+        "acabamento_id": 1,
+        "papel": "Papel Pólen",
+        "capa": "Brochura"
+      },
+      {
+        "acabamento_id": 2,
+        "papel": "Papel Couché",
+        "capa": "Brochura"
+      },
+      {
+        "acabamento_id": 3,
+        "papel": "Papel LWC",
+        "capa": "Brochura"
+      },
+      {
+        "acabamento_id": 4,
+        "papel": "Papel Pisa Brite",
+        "capa": "Brochura"
+      },
+      {
+        "acabamento_id": 5,
+        "papel": "Papel Pólen",
+        "capa": "Capa Dura"
+      },
+      {
+        "acabamento_id": 6,
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "acabamento_id": 7,
+        "papel": "Papel LWC",
+        "capa": "Capa Dura"
+      },
+      {
+        "acabamento_id": 8,
+        "papel": "Papel Pisa Brite",
+        "capa": "Capa Cartonada"
+      },
+      {
+        "acabamento_id": 9,
+        "papel": "Papel Couché",
+        "capa": "Capa Cartonada"
+      },
+      {
+        "acabamento_id": 10,
+        "papel": "Papel LWC",
+        "capa": "Capa Cartonada"
+      }
+    ],
+    "livro": [
+      {
+        "livro_id": 1,
+        "titulo": "O Homem de Aço",
+        "situacao": "Em estoque",
+        "editora_id": 1,
+        "autor_id": 1,
+        "acabamento_id": 10,
+        "anopub": 2003
+      },
+      {
+        "livro_id": 2,
+        "titulo": "Man of Steel",
+        "situacao": "Indisponível",
+        "editora_id": 1,
+        "autor_id": 2,
+        "acabamento_id": 10,
+        "anopub": 1991
+      },
+      {
+        "livro_id": 3,
+        "titulo": "Watchmen",
+        "situacao": "Em estoque",
+        "editora_id": 1,
+        "autor_id": 2,
+        "acabamento_id": 6,
+        "anopub": 2015
+      },
+      {
+        "livro_id": 4,
+        "titulo": "A Piada Mortal",
+        "situacao": "Em estoque",
+        "editora_id": 1,
+        "autor_id": 2,
+        "acabamento_id": 6,
+        "anopub": 2009
+      },
+      {
+        "livro_id": 5,
+        "titulo": "Final Crisis",
+        "situacao": "Indisponível",
+        "editora_id": 2,
+        "autor_id": 3,
+        "acabamento_id": 6,
+        "anopub": 2010
+      },
+      {
+        "livro_id": 6,
+        "titulo": "Multiverso",
+        "situacao": "Em estoque",
+        "editora_id": 1,
+        "autor_id": 3,
+        "acabamento_id": 6,
+        "anopub": 2017
+      },
+      {
+        "livro_id": 7,
+        "titulo": "JLA: New World Order",
+        "situacao": "Indisponível",
+        "editora_id": 2,
+        "autor_id": 3,
+        "acabamento_id": 10,
+        "anopub": 2015
+      },
+      {
+        "livro_id": 8,
+        "titulo": "Crise Final",
+        "situacao": "Em estoque",
+        "editora_id": 1,
+        "autor_id": 3,
+        "acabamento_id": 6,
+        "anopub": 2015
+      },
+      {
+        "livro_id": 9,
+        "titulo": "Superman: Origem Secreta",
+        "situacao": "Em estoque",
+        "editora_id": 1,
+        "autor_id": 4,
+        "acabamento_id": 6,
+        "anopub": 2013
+      },
+      {
+        "livro_id": 10,
+        "titulo": "Crise Infinita",
+        "situacao": "Indisponível",
+        "editora_id": 2,
+        "autor_id": 4,
+        "acabamento_id": 6,
+        "anopub": 2015
+      },
+      {
+        "livro_id": 11,
+        "titulo": "Liga da Justiça: A Guerra da Trindade",
+        "situacao": "Em estoque",
+        "editora_id": 2,
+        "autor_id": 4,
+        "acabamento_id": 10,
+        "anopub": 2017
+      },
+      {
+        "livro_id": 12,
+        "titulo": "DC: Renascimento",
+        "situacao": "Em estoque",
+        "editora_id": 1,
+        "autor_id": 4,
+        "acabamento_id": 3,
+        "anopub": 2015
+      },
+      {
+        "livro_id": 13,
+        "titulo": "O Reino do Amanhã",
+        "situacao": "Em estoque",
+        "editora_id": 1,
+        "autor_id": 5,
+        "acabamento_id": 6,
+        "anopub": 2013
+      },
+      {
+        "livro_id": 14,
+        "titulo": "Superman Birthright",
+        "situacao": "Indisponível",
+        "editora_id": 2,
+        "autor_id": 4,
+        "acabamento_id": 6,
+        "anopub": 2004
+      },
+      {
+        "livro_id": 15,
+        "titulo": "Minha Vida Fora de Série",
+        "situacao": "Em estoque",
+        "editora_id": 5,
+        "autor_id": 6,
+        "acabamento_id": 1,
+        "anopub": 2011
+      },
+      {
+        "livro_id": 16,
+        "titulo": "Minha Vida Fora de Série 2",
+        "situacao": "Em estoque",
+        "editora_id": 5,
+        "autor_id": 6,
+        "acabamento_id": 1,
+        "anopub": 2013
+      },
+      {
+        "livro_id": 17,
+        "titulo": "Minha Vida Fora de Série 3",
+        "situacao": "Em estoque",
+        "editora_id": 5,
+        "autor_id": 6,
+        "acabamento_id": 1,
+        "anopub": 2015
+      },
+      {
+        "livro_id": 18,
+        "titulo": "Minha Vida Fora de Série 4",
+        "situacao": "Em estoque",
+        "editora_id": 5,
+        "autor_id": 6,
+        "acabamento_id": 1,
+        "anopub": 2017
+      },
+      {
+        "livro_id": 23,
+        "titulo": "Box Sherlock Holmes - 4 Volumes",
+        "situacao": "Em estoque",
+        "editora_id": 8,
+        "autor_id": 9,
+        "acabamento_id": 6,
+        "anopub": 2017
+      },
+      {
+        "livro_id": 24,
+        "titulo": "O Senhor dos Anéis - A Sociedade do Anel",
+        "situacao": "Em estoque",
+        "editora_id": 10,
+        "autor_id": 10,
+        "acabamento_id": 1,
+        "anopub": 2000
+      },
+      {
+        "livro_id": 25,
+        "titulo": "O Senhor dos Anéis - As Duas Torres",
+        "situacao": "Em estoque",
+        "editora_id": 10,
+        "autor_id": 10,
+        "acabamento_id": 1,
+        "anopub": 2000
+      },
+      {
+        "livro_id": 26,
+        "titulo": "O Senhor dos Anéis - O Retorno do Rei",
+        "situacao": "Em estoque",
+        "editora_id": 10,
+        "autor_id": 10,
+        "acabamento_id": 1,
+        "anopub": 2000
+      }
+    ],
+    "cliente": [
+      {
+        "cliente_id": 1
+      },
+      {
+        "cliente_id": 2
+      },
+      {
+        "cliente_id": 3
+      },
+      {
+        "cliente_id": 4
+      },
+      {
+        "cliente_id": 5
+      },
+      {
+        "cliente_id": 6
+      },
+      {
+        "cliente_id": 7
+      },
+      {
+        "cliente_id": 8
+      },
+      {
+        "cliente_id": 9
+      },
+      {
+        "cliente_id": 10
+      },
+      {
+        "cliente_id": 11
+      },
+      {
+        "cliente_id": 12
+      },
+      {
+        "cliente_id": 13
+      },
+      {
+        "cliente_id": 14
+      }
+    ],
+    "ano": [
+      {
+        "ano_id": 2010
+      },
+      {
+        "ano_id": 2011
+      },
+      {
+        "ano_id": 2012
+      },
+      {
+        "ano_id": 2013
+      },
+      {
+        "ano_id": 2014
+      },
+      {
+        "ano_id": 2015
+      },
+      {
+        "ano_id": 2016
+      },
+      {
+        "ano_id": 2017
+      },
+      {
+        "ano_id": 2018
+      }
+    ],
+    "mes": [
+      {
+        "id_mes": 1,
+        "mes": "Janeiro"
+      },
+      {
+        "id_mes": 2,
+        "mes": "Fevereiro"
+      },
+      {
+        "id_mes": 3,
+        "mes": "Março"
+      },
+      {
+        "id_mes": 4,
+        "mes": "Abril"
+      },
+      {
+        "id_mes": 5,
+        "mes": "Maio"
+      },
+      {
+        "id_mes": 6,
+        "mes": "Junho"
+      },
+      {
+        "id_mes": 7,
+        "mes": "Julho"
+      },
+      {
+        "id_mes": 8,
+        "mes": "Agosto"
+      },
+      {
+        "id_mes": 9,
+        "mes": "Setembro"
+      },
+      {
+        "id_mes": 10,
+        "mes": "Outubro"
+      },
+      {
+        "id_mes": 11,
+        "mes": "Novembro"
+      },
+      {
+        "id_mes": 12,
+        "mes": "Dezembro"
+      }
+    ],
+    "compra": [
+      {
+        "compra_id": 1,
+        "livro_id": 1,
+        "ano_id": 2017,
+        "id_mes": 2,
+        "valor": 19.9,
+        "custo": 12.5
+      },
+      {
+        "compra_id": 2,
+        "livro_id": 1,
+        "ano_id": 2016,
+        "id_mes": 6,
+        "valor": 19.9,
+        "custo": 12.5
+      },
+      {
+        "compra_id": 3,
+        "livro_id": 1,
+        "ano_id": 2016,
+        "id_mes": 7,
+        "valor": 19.9,
+        "custo": 12.5
+      },
+      {
+        "compra_id": 4,
+        "livro_id": 1,
+        "ano_id": 2016,
+        "id_mes": 1,
+        "valor": 19.9,
+        "custo": 12.5
+      },
+      {
+        "compra_id": 5,
+        "livro_id": 1,
+        "ano_id": 2018,
+        "id_mes": 12,
+        "valor": 19.9,
+        "custo": 12.5
+      },
+      {
+        "compra_id": 6,
+        "livro_id": 3,
+        "ano_id": 2015,
+        "id_mes": 3,
+        "valor": 110.0,
+        "custo": 55.5
+      },
+      {
+        "compra_id": 7,
+        "livro_id": 3,
+        "ano_id": 2016,
+        "id_mes": 5,
+        "valor": 110.0,
+        "custo": 55.5
+      },
+      {
+        "compra_id": 8,
+        "livro_id": 3,
+        "ano_id": 2015,
+        "id_mes": 4,
+        "valor": 110.0,
+        "custo": 55.5
+      },
+      {
+        "compra_id": 9,
+        "livro_id": 3,
+        "ano_id": 2015,
+        "id_mes": 12,
+        "valor": 110.0,
+        "custo": 55.5
+      },
+      {
+        "compra_id": 10,
+        "livro_id": 3,
+        "ano_id": 2017,
+        "id_mes": 10,
+        "valor": 110.0,
+        "custo": 55.5
+      },
+      {
+        "compra_id": 11,
+        "livro_id": 3,
+        "ano_id": 2018,
+        "id_mes": 11,
+        "valor": 110.0,
+        "custo": 55.5
+      },
+      {
+        "compra_id": 12,
+        "livro_id": 4,
+        "ano_id": 2010,
+        "id_mes": 1,
+        "valor": 22.9,
+        "custo": 6.5
+      },
+      {
+        "compra_id": 13,
+        "livro_id": 4,
+        "ano_id": 2012,
+        "id_mes": 3,
+        "valor": 22.9,
+        "custo": 6.5
+      },
+      {
+        "compra_id": 14,
+        "livro_id": 4,
+        "ano_id": 2012,
+        "id_mes": 5,
+        "valor": 22.9,
+        "custo": 6.5
+      },
+      {
+        "compra_id": 15,
+        "livro_id": 4,
+        "ano_id": 2015,
+        "id_mes": 10,
+        "valor": 22.9,
+        "custo": 6.5
+      },
+      {
+        "compra_id": 16,
+        "livro_id": 6,
+        "ano_id": 2017,
+        "id_mes": 1,
+        "valor": 92.0,
+        "custo": 68.0
+      },
+      {
+        "compra_id": 17,
+        "livro_id": 6,
+        "ano_id": 2017,
+        "id_mes": 3,
+        "valor": 92.0,
+        "custo": 68.0
+      },
+      {
+        "compra_id": 18,
+        "livro_id": 6,
+        "ano_id": 2018,
+        "id_mes": 5,
+        "valor": 92.0,
+        "custo": 68.0
+      },
+      {
+        "compra_id": 19,
+        "livro_id": 6,
+        "ano_id": 2018,
+        "id_mes": 10,
+        "valor": 92.0,
+        "custo": 68.0
+      },
+      {
+        "compra_id": 20,
+        "livro_id": 8,
+        "ano_id": 2018,
+        "id_mes": 5,
+        "valor": 96.0,
+        "custo": 55.0
+      },
+      {
+        "compra_id": 21,
+        "livro_id": 8,
+        "ano_id": 2016,
+        "id_mes": 5,
+        "valor": 96.0,
+        "custo": 55.0
+      },
+      {
+        "compra_id": 22,
+        "livro_id": 8,
+        "ano_id": 2015,
+        "id_mes": 7,
+        "valor": 96.0,
+        "custo": 55.0
+      },
+      {
+        "compra_id": 23,
+        "livro_id": 8,
+        "ano_id": 2015,
+        "id_mes": 6,
+        "valor": 96.0,
+        "custo": 55.0
+      },
+      {
+        "compra_id": 24,
+        "livro_id": 9,
+        "ano_id": 2013,
+        "id_mes": 1,
+        "valor": 55.0,
+        "custo": 16.5
+      },
+      {
+        "compra_id": 25,
+        "livro_id": 9,
+        "ano_id": 2014,
+        "id_mes": 3,
+        "valor": 55.0,
+        "custo": 16.5
+      },
+      {
+        "compra_id": 26,
+        "livro_id": 9,
+        "ano_id": 2015,
+        "id_mes": 5,
+        "valor": 55.0,
+        "custo": 16.5
+      },
+      {
+        "compra_id": 27,
+        "livro_id": 9,
+        "ano_id": 2013,
+        "id_mes": 10,
+        "valor": 55.0,
+        "custo": 16.5
+      },
+      {
+        "compra_id": 28,
+        "livro_id": 11,
+        "ano_id": 2017,
+        "id_mes": 5,
+        "valor": 72.0,
+        "custo": 23.5
+      },
+      {
+        "compra_id": 29,
+        "livro_id": 11,
+        "ano_id": 2017,
+        "id_mes": 3,
+        "valor": 72.0,
+        "custo": 23.5
+      },
+      {
+        "compra_id": 30,
+        "livro_id": 11,
+        "ano_id": 2018,
+        "id_mes": 9,
+        "valor": 72.0,
+        "custo": 23.5
+      },
+      {
+        "compra_id": 31,
+        "livro_id": 12,
+        "ano_id": 2017,
+        "id_mes": 1,
+        "valor": 11.9,
+        "custo": 3.5
+      },
+      {
+        "compra_id": 32,
+        "livro_id": 12,
+        "ano_id": 2017,
+        "id_mes": 3,
+        "valor": 11.9,
+        "custo": 3.5
+      },
+      {
+        "compra_id": 33,
+        "livro_id": 13,
+        "ano_id": 2013,
+        "id_mes": 1,
+        "valor": 71.9,
+        "custo": 30.5
+      },
+      {
+        "compra_id": 34,
+        "livro_id": 13,
+        "ano_id": 2013,
+        "id_mes": 3,
+        "valor": 71.9,
+        "custo": 30.5
+      },
+      {
+        "compra_id": 35,
+        "livro_id": 13,
+        "ano_id": 2013,
+        "id_mes": 1,
+        "valor": 71.9,
+        "custo": 30.5
+      },
+      {
+        "compra_id": 36,
+        "livro_id": 13,
+        "ano_id": 2014,
+        "id_mes": 3,
+        "valor": 71.9,
+        "custo": 30.5
+      },
+      {
+        "compra_id": 37,
+        "livro_id": 15,
+        "ano_id": 2013,
+        "id_mes": 2,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 38,
+        "livro_id": 15,
+        "ano_id": 2011,
+        "id_mes": 2,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 39,
+        "livro_id": 15,
+        "ano_id": 2011,
+        "id_mes": 4,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 40,
+        "livro_id": 15,
+        "ano_id": 2015,
+        "id_mes": 4,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 41,
+        "livro_id": 15,
+        "ano_id": 2011,
+        "id_mes": 5,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 42,
+        "livro_id": 15,
+        "ano_id": 2013,
+        "id_mes": 6,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 43,
+        "livro_id": 16,
+        "ano_id": 2013,
+        "id_mes": 4,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 44,
+        "livro_id": 16,
+        "ano_id": 2014,
+        "id_mes": 4,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 45,
+        "livro_id": 16,
+        "ano_id": 2014,
+        "id_mes": 8,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 46,
+        "livro_id": 16,
+        "ano_id": 2015,
+        "id_mes": 8,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 47,
+        "livro_id": 17,
+        "ano_id": 2015,
+        "id_mes": 9,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 48,
+        "livro_id": 17,
+        "ano_id": 2015,
+        "id_mes": 10,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 49,
+        "livro_id": 17,
+        "ano_id": 2016,
+        "id_mes": 11,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 50,
+        "livro_id": 17,
+        "ano_id": 2017,
+        "id_mes": 5,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 51,
+        "livro_id": 18,
+        "ano_id": 2017,
+        "id_mes": 5,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 52,
+        "livro_id": 18,
+        "ano_id": 2017,
+        "id_mes": 5,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 53,
+        "livro_id": 18,
+        "ano_id": 2017,
+        "id_mes": 6,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 54,
+        "livro_id": 18,
+        "ano_id": 2018,
+        "id_mes": 7,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 55,
+        "livro_id": 18,
+        "ano_id": 2018,
+        "id_mes": 5,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 56,
+        "livro_id": 18,
+        "ano_id": 2018,
+        "id_mes": 7,
+        "valor": 39.9,
+        "custo": 10.5
+      },
+      {
+        "compra_id": 57,
+        "livro_id": 23,
+        "ano_id": 2017,
+        "id_mes": 1,
+        "valor": 124.0,
+        "custo": 56.0
+      },
+      {
+        "compra_id": 58,
+        "livro_id": 23,
+        "ano_id": 2018,
+        "id_mes": 3,
+        "valor": 124.0,
+        "custo": 56.0
+      },
+      {
+        "compra_id": 59,
+        "livro_id": 23,
+        "ano_id": 2018,
+        "id_mes": 1,
+        "valor": 124.0,
+        "custo": 56.0
+      },
+      {
+        "compra_id": 60,
+        "livro_id": 24,
+        "ano_id": 2010,
+        "id_mes": 5,
+        "valor": 32.5,
+        "custo": 9.9
+      },
+      {
+        "compra_id": 61,
+        "livro_id": 24,
+        "ano_id": 2010,
+        "id_mes": 9,
+        "valor": 32.5,
+        "custo": 9.9
+      },
+      {
+        "compra_id": 62,
+        "livro_id": 24,
+        "ano_id": 2011,
+        "id_mes": 11,
+        "valor": 32.5,
+        "custo": 9.9
+      },
+      {
+        "compra_id": 63,
+        "livro_id": 25,
+        "ano_id": 2012,
+        "id_mes": 1,
+        "valor": 32.5,
+        "custo": 9.9
+      },
+      {
+        "compra_id": 64,
+        "livro_id": 26,
+        "ano_id": 2011,
+        "id_mes": 1,
+        "valor": 39.5,
+        "custo": 12.9
+      },
+      {
+        "compra_id": 65,
+        "livro_id": 26,
+        "ano_id": 2012,
+        "id_mes": 3,
+        "valor": 39.5,
+        "custo": 12.9
+      },
+      {
+        "compra_id": 70,
+        "livro_id": 17,
+        "ano_id": 2016,
+        "id_mes": 3,
+        "valor": 39.5,
+        "custo": 12.9
+      },
+      {
+        "compra_id": 71,
+        "livro_id": 18,
+        "ano_id": 2017,
+        "id_mes": 3,
+        "valor": 39.5,
+        "custo": 12.9
+      }
+    ],
+    "itemdacompra": [
+      {
+        "compra_id": 1,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 2,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 3,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 4,
+        "cliente_id": 1
+      },
+      {
+        "compra_id": 5,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 6,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 7,
+        "cliente_id": 2
+      },
+      {
+        "compra_id": 8,
+        "cliente_id": 2
+      },
+      {
+        "compra_id": 9,
+        "cliente_id": 13
+      },
+      {
+        "compra_id": 10,
+        "cliente_id": 13
+      },
+      {
+        "compra_id": 11,
+        "cliente_id": 13
+      },
+      {
+        "compra_id": 12,
+        "cliente_id": 14
+      },
+      {
+        "compra_id": 13,
+        "cliente_id": 14
+      },
+      {
+        "compra_id": 14,
+        "cliente_id": 14
+      },
+      {
+        "compra_id": 15,
+        "cliente_id": 4
+      },
+      {
+        "compra_id": 16,
+        "cliente_id": 4
+      },
+      {
+        "compra_id": 17,
+        "cliente_id": 4
+      },
+      {
+        "compra_id": 18,
+        "cliente_id": 3
+      },
+      {
+        "compra_id": 19,
+        "cliente_id": 3
+      },
+      {
+        "compra_id": 20,
+        "cliente_id": 3
+      },
+      {
+        "compra_id": 21,
+        "cliente_id": 3
+      },
+      {
+        "compra_id": 22,
+        "cliente_id": 3
+      },
+      {
+        "compra_id": 23,
+        "cliente_id": 3
+      },
+      {
+        "compra_id": 24,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 25,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 26,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 27,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 28,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 29,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 30,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 31,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 31,
+        "cliente_id": 6
+      },
+      {
+        "compra_id": 33,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 34,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 35,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 36,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 37,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 37,
+        "cliente_id": 12
+      },
+      {
+        "compra_id": 38,
+        "cliente_id": 7
+      },
+      {
+        "compra_id": 38,
+        "cliente_id": 8
+      },
+      {
+        "compra_id": 39,
+        "cliente_id": 7
+      },
+      {
+        "compra_id": 39,
+        "cliente_id": 8
+      },
+      {
+        "compra_id": 40,
+        "cliente_id": 7
+      },
+      {
+        "compra_id": 40,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 41,
+        "cliente_id": 7
+      },
+      {
+        "compra_id": 41,
+        "cliente_id": 13
+      },
+      {
+        "compra_id": 42,
+        "cliente_id": 7
+      },
+      {
+        "compra_id": 43,
+        "cliente_id": 7
+      },
+      {
+        "compra_id": 43,
+        "cliente_id": 12
+      },
+      {
+        "compra_id": 44,
+        "cliente_id": 7
+      },
+      {
+        "compra_id": 44,
+        "cliente_id": 10
+      },
+      {
+        "compra_id": 45,
+        "cliente_id": 10
+      },
+      {
+        "compra_id": 46,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 47,
+        "cliente_id": 12
+      },
+      {
+        "compra_id": 47,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 48,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 49,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 50,
+        "cliente_id": 13
+      },
+      {
+        "compra_id": 51,
+        "cliente_id": 12
+      },
+      {
+        "compra_id": 51,
+        "cliente_id": 10
+      },
+      {
+        "compra_id": 52,
+        "cliente_id": 7
+      },
+      {
+        "compra_id": 53,
+        "cliente_id": 10
+      },
+      {
+        "compra_id": 54,
+        "cliente_id": 10
+      },
+      {
+        "compra_id": 55,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 56,
+        "cliente_id": 7
+      },
+      {
+        "compra_id": 57,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 58,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 59,
+        "cliente_id": 13
+      },
+      {
+        "compra_id": 60,
+        "cliente_id": 7
+      },
+      {
+        "compra_id": 61,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 62,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 63,
+        "cliente_id": 10
+      },
+      {
+        "compra_id": 64,
+        "cliente_id": 11
+      },
+      {
+        "compra_id": 65,
+        "cliente_id": 5
+      },
+      {
+        "compra_id": 70,
+        "cliente_id": 13
+      },
+      {
+        "compra_id": 71,
+        "cliente_id": 13
+      }
+    ]
+  },
+  "vistas_analiticas": {
+    "vw_livros_completos": [
+      {
+        "livro_id": 1,
+        "titulo": "O Homem de Aço",
+        "situacao": "Em estoque",
+        "anopub": 2003,
+        "nome_autor": "John Byrne",
+        "nome_editora": "Panini Comics Brasil",
+        "pais_editora": "Brasil",
+        "papel": "Papel LWC",
+        "capa": "Capa Cartonada"
+      },
+      {
+        "livro_id": 2,
+        "titulo": "Man of Steel",
+        "situacao": "Indisponível",
+        "anopub": 1991,
+        "nome_autor": "Alan Moore",
+        "nome_editora": "Panini Comics Brasil",
+        "pais_editora": "Brasil",
+        "papel": "Papel LWC",
+        "capa": "Capa Cartonada"
+      },
+      {
+        "livro_id": 3,
+        "titulo": "Watchmen",
+        "situacao": "Em estoque",
+        "anopub": 2015,
+        "nome_autor": "Alan Moore",
+        "nome_editora": "Panini Comics Brasil",
+        "pais_editora": "Brasil",
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "livro_id": 4,
+        "titulo": "A Piada Mortal",
+        "situacao": "Em estoque",
+        "anopub": 2009,
+        "nome_autor": "Alan Moore",
+        "nome_editora": "Panini Comics Brasil",
+        "pais_editora": "Brasil",
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "livro_id": 5,
+        "titulo": "Final Crisis",
+        "situacao": "Indisponível",
+        "anopub": 2010,
+        "nome_autor": "Grant Morrison",
+        "nome_editora": "DC Comics",
+        "pais_editora": "Estados Unidos da América",
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "livro_id": 6,
+        "titulo": "Multiverso",
+        "situacao": "Em estoque",
+        "anopub": 2017,
+        "nome_autor": "Grant Morrison",
+        "nome_editora": "Panini Comics Brasil",
+        "pais_editora": "Brasil",
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "livro_id": 7,
+        "titulo": "JLA: New World Order",
+        "situacao": "Indisponível",
+        "anopub": 2015,
+        "nome_autor": "Grant Morrison",
+        "nome_editora": "DC Comics",
+        "pais_editora": "Estados Unidos da América",
+        "papel": "Papel LWC",
+        "capa": "Capa Cartonada"
+      },
+      {
+        "livro_id": 8,
+        "titulo": "Crise Final",
+        "situacao": "Em estoque",
+        "anopub": 2015,
+        "nome_autor": "Grant Morrison",
+        "nome_editora": "Panini Comics Brasil",
+        "pais_editora": "Brasil",
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "livro_id": 9,
+        "titulo": "Superman: Origem Secreta",
+        "situacao": "Em estoque",
+        "anopub": 2013,
+        "nome_autor": "Geoff Johns",
+        "nome_editora": "Panini Comics Brasil",
+        "pais_editora": "Brasil",
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "livro_id": 10,
+        "titulo": "Crise Infinita",
+        "situacao": "Indisponível",
+        "anopub": 2015,
+        "nome_autor": "Geoff Johns",
+        "nome_editora": "DC Comics",
+        "pais_editora": "Estados Unidos da América",
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "livro_id": 11,
+        "titulo": "Liga da Justiça: A Guerra da Trindade",
+        "situacao": "Em estoque",
+        "anopub": 2017,
+        "nome_autor": "Geoff Johns",
+        "nome_editora": "DC Comics",
+        "pais_editora": "Estados Unidos da América",
+        "papel": "Papel LWC",
+        "capa": "Capa Cartonada"
+      },
+      {
+        "livro_id": 12,
+        "titulo": "DC: Renascimento",
+        "situacao": "Em estoque",
+        "anopub": 2015,
+        "nome_autor": "Geoff Johns",
+        "nome_editora": "Panini Comics Brasil",
+        "pais_editora": "Brasil",
+        "papel": "Papel LWC",
+        "capa": "Brochura"
+      },
+      {
+        "livro_id": 13,
+        "titulo": "O Reino do Amanhã",
+        "situacao": "Em estoque",
+        "anopub": 2013,
+        "nome_autor": "Mark Waid",
+        "nome_editora": "Panini Comics Brasil",
+        "pais_editora": "Brasil",
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "livro_id": 14,
+        "titulo": "Superman Birthright",
+        "situacao": "Indisponível",
+        "anopub": 2004,
+        "nome_autor": "Geoff Johns",
+        "nome_editora": "DC Comics",
+        "pais_editora": "Estados Unidos da América",
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "livro_id": 15,
+        "titulo": "Minha Vida Fora de Série",
+        "situacao": "Em estoque",
+        "anopub": 2011,
+        "nome_autor": "Paula Pimenta",
+        "nome_editora": "Editora Gutenberg",
+        "pais_editora": "Brasil",
+        "papel": "Papel Pólen",
+        "capa": "Brochura"
+      },
+      {
+        "livro_id": 16,
+        "titulo": "Minha Vida Fora de Série 2",
+        "situacao": "Em estoque",
+        "anopub": 2013,
+        "nome_autor": "Paula Pimenta",
+        "nome_editora": "Editora Gutenberg",
+        "pais_editora": "Brasil",
+        "papel": "Papel Pólen",
+        "capa": "Brochura"
+      },
+      {
+        "livro_id": 17,
+        "titulo": "Minha Vida Fora de Série 3",
+        "situacao": "Em estoque",
+        "anopub": 2015,
+        "nome_autor": "Paula Pimenta",
+        "nome_editora": "Editora Gutenberg",
+        "pais_editora": "Brasil",
+        "papel": "Papel Pólen",
+        "capa": "Brochura"
+      },
+      {
+        "livro_id": 18,
+        "titulo": "Minha Vida Fora de Série 4",
+        "situacao": "Em estoque",
+        "anopub": 2017,
+        "nome_autor": "Paula Pimenta",
+        "nome_editora": "Editora Gutenberg",
+        "pais_editora": "Brasil",
+        "papel": "Papel Pólen",
+        "capa": "Brochura"
+      },
+      {
+        "livro_id": 23,
+        "titulo": "Box Sherlock Holmes - 4 Volumes",
+        "situacao": "Em estoque",
+        "anopub": 2017,
+        "nome_autor": "Arthur Conan Doyle",
+        "nome_editora": "Editora HarperCollins Brasil",
+        "pais_editora": "Brasil",
+        "papel": "Papel Couché",
+        "capa": "Capa Dura"
+      },
+      {
+        "livro_id": 24,
+        "titulo": "O Senhor dos Anéis - A Sociedade do Anel",
+        "situacao": "Em estoque",
+        "anopub": 2000,
+        "nome_autor": "J. R. R. Tolkien",
+        "nome_editora": "Editora Martins Fontes",
+        "pais_editora": "Brasil",
+        "papel": "Papel Pólen",
+        "capa": "Brochura"
+      },
+      {
+        "livro_id": 25,
+        "titulo": "O Senhor dos Anéis - As Duas Torres",
+        "situacao": "Em estoque",
+        "anopub": 2000,
+        "nome_autor": "J. R. R. Tolkien",
+        "nome_editora": "Editora Martins Fontes",
+        "pais_editora": "Brasil",
+        "papel": "Papel Pólen",
+        "capa": "Brochura"
+      },
+      {
+        "livro_id": 26,
+        "titulo": "O Senhor dos Anéis - O Retorno do Rei",
+        "situacao": "Em estoque",
+        "anopub": 2000,
+        "nome_autor": "J. R. R. Tolkien",
+        "nome_editora": "Editora Martins Fontes",
+        "pais_editora": "Brasil",
+        "papel": "Papel Pólen",
+        "capa": "Brochura"
+      }
+    ],
+    "vw_faturamento_anual": [
+      {
+        "ano_id": 2010,
+        "qtd_compras": 3,
+        "receita_total": 87.9,
+        "custo_total": 26.3,
+        "lucro_bruto": 61.6,
+        "margem_pct": 70.08
+      },
+      {
+        "ano_id": 2011,
+        "qtd_compras": 5,
+        "receita_total": 191.7,
+        "custo_total": 54.3,
+        "lucro_bruto": 137.4,
+        "margem_pct": 71.67
+      },
+      {
+        "ano_id": 2012,
+        "qtd_compras": 4,
+        "receita_total": 117.8,
+        "custo_total": 35.8,
+        "lucro_bruto": 82.0,
+        "margem_pct": 69.61
+      },
+      {
+        "ano_id": 2013,
+        "qtd_compras": 8,
+        "receita_total": 445.4,
+        "custo_total": 156.0,
+        "lucro_bruto": 289.4,
+        "margem_pct": 64.98
+      },
+      {
+        "ano_id": 2014,
+        "qtd_compras": 4,
+        "receita_total": 206.7,
+        "custo_total": 68.0,
+        "lucro_bruto": 138.7,
+        "margem_pct": 67.1
+      },
+      {
+        "ano_id": 2015,
+        "qtd_compras": 11,
+        "receita_total": 759.5,
+        "custo_total": 341.5,
+        "lucro_bruto": 418.0,
+        "margem_pct": 55.04
+      },
+      {
+        "ano_id": 2016,
+        "qtd_compras": 7,
+        "receita_total": 345.1,
+        "custo_total": 171.4,
+        "lucro_bruto": 173.7,
+        "margem_pct": 50.33
+      },
+      {
+        "ano_id": 2017,
+        "qtd_compras": 14,
+        "receita_total": 804.8,
+        "custo_total": 368.9,
+        "lucro_bruto": 435.9,
+        "margem_pct": 54.16
+      },
+      {
+        "ano_id": 2018,
+        "qtd_compras": 11,
+        "receita_total": 849.6,
+        "custo_total": 426.0,
+        "lucro_bruto": 423.6,
+        "margem_pct": 49.86
+      }
+    ],
+    "vw_desempenho_editora": [
+      {
+        "nome_editora": "Panini Comics Brasil",
+        "pais": "Brasil",
+        "qtd_vendas": 33,
+        "receita_total": 2134.5,
+        "lucro_bruto": 1026.0
+      },
+      {
+        "nome_editora": "Editora Gutenberg",
+        "pais": "Brasil",
+        "qtd_vendas": 22,
+        "receita_total": 877.0,
+        "lucro_bruto": 641.2
+      },
+      {
+        "nome_editora": "Editora HarperCollins Brasil",
+        "pais": "Brasil",
+        "qtd_vendas": 3,
+        "receita_total": 372.0,
+        "lucro_bruto": 204.0
+      },
+      {
+        "nome_editora": "DC Comics",
+        "pais": "Estados Unidos da América",
+        "qtd_vendas": 3,
+        "receita_total": 216.0,
+        "lucro_bruto": 145.5
+      },
+      {
+        "nome_editora": "Editora Martins Fontes",
+        "pais": "Brasil",
+        "qtd_vendas": 6,
+        "receita_total": 209.0,
+        "lucro_bruto": 143.6
+      }
+    ]
+  }
+}
