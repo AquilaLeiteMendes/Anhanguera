@@ -1,0 +1,134 @@
+[
+  {
+    "titulo": "O Homem de A�o",
+    "autor": "John Byrne",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 5
+  },
+  {
+    "titulo": "Man of Steel",
+    "autor": "Alan Moore",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 0
+  },
+  {
+    "titulo": "Watchmen",
+    "autor": "Alan Moore",
+    "genero": "Quadrinhos / Graphic Novel",
+    "quantidade": 6
+  },
+  {
+    "titulo": "A Piada Mortal",
+    "autor": "Alan Moore",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 4
+  },
+  {
+    "titulo": "Final Crisis",
+    "autor": "Grant Morrison",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 0
+  },
+  {
+    "titulo": "Multiverso",
+    "autor": "Grant Morrison",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 4
+  },
+  {
+    "titulo": "JLA: New World Order",
+    "autor": "Grant Morrison",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 0
+  },
+  {
+    "titulo": "Crise Final",
+    "autor": "Grant Morrison",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 4
+  },
+  {
+    "titulo": "Superman: Origem Secreta",
+    "autor": "Geoff Johns",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 4
+  },
+  {
+    "titulo": "Crise Infinita",
+    "autor": "Geoff Johns",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 0
+  },
+  {
+    "titulo": "Liga da Justi�a: A Guerra da Trindade",
+    "autor": "Geoff Johns",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 3
+  },
+  {
+    "titulo": "DC: Renascimento",
+    "autor": "Geoff Johns",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 2
+  },
+  {
+    "titulo": "O Reino do Amanh�",
+    "autor": "Mark Waid",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 4
+  },
+  {
+    "titulo": "Superman Birthright",
+    "autor": "Geoff Johns",
+    "genero": "Quadrinhos / Super-heróis",
+    "quantidade": 0
+  },
+  {
+    "titulo": "Minha Vida Fora de S�rie",
+    "autor": "Paula Pimenta",
+    "genero": "Romance / Jovem Adulto",
+    "quantidade": 6
+  },
+  {
+    "titulo": "Minha Vida Fora de S�rie 2",
+    "autor": "Paula Pimenta",
+    "genero": "Romance / Jovem Adulto",
+    "quantidade": 4
+  },
+  {
+    "titulo": "Minha Vida Fora de S�rie 3",
+    "autor": "Paula Pimenta",
+    "genero": "Romance / Jovem Adulto",
+    "quantidade": 5
+  },
+  {
+    "titulo": "Minha Vida Fora de S�rie 4",
+    "autor": "Paula Pimenta",
+    "genero": "Romance / Jovem Adulto",
+    "quantidade": 7
+  },
+  {
+    "titulo": "Box Sherlock Holmes - 4 Volumes",
+    "autor": "Arthur Conan Doyle",
+    "genero": "Mistério / Policial",
+    "quantidade": 3
+  },
+  {
+    "titulo": "O Senhor dos An�is - A Sociedade do Anel",
+    "autor": "J. R. R. Tolkien",
+    "genero": "Fantasia",
+    "quantidade": 3
+  },
+  {
+    "titulo": "O Senhor dos An�is - As Duas Torres",
+    "autor": "J. R. R. Tolkien",
+    "genero": "Fantasia",
+    "quantidade": 1
+  },
+  {
+    "titulo": "O Senhor dos An�is - O Retorno do Rei",
+    "autor": "J. R. R. Tolkien",
+    "genero": "Fantasia",
+    "quantidade": 2
+  }
+]
