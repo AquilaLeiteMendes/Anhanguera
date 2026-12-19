@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acervo da biblioteca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Libre+Caslon+Display&display=swap">
+<style>
+[hidden]{display:none!important}
+body{margin:0}
+/*
+  Layout: fichário de biblioteca. Prateleiras de gêneros no topo, com uma lombada
+  por exemplar. Abaixo, a ficha de cadastro e a lista de títulos em duas colunas.
+  Tokens: seis cores de base (papel, tinta, tinta suave, régua, carimbo, pano)
+  e seis tons de pano para as lombadas. Duas famílias: Libre Caslon Display para
+  títulos e Atkinson Hyperlegible para o texto. Escala de 14, 16, 20, 28 e 44 px.
+  Tema único, de papel claro, por escolha: o fundo e as cores são definidos
+  explicitamente em cada regra.
+*/
+:root {
+  --papel: #E6E8E2;
+  --tinta: #1C2430;
+  --tinta-suave: #4A5360;
+  --regua: #B5BDB3;
+  --carimbo: #B2312A;
+  --pano-1: #2F5D50;
+  --pano-2: #2E4A7D;
+  --pano-3: #7A4E2D;
+  --pano-4: #8A6D2B;
+  --pano-5: #5E3B5C;
+  --pano-6: #4B5A2A;
+  --titulo: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --texto: "Atkinson Hyperlegible", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --t14: 0.875rem;
+  --t16: 1rem;
+  --t20: 1.25rem;
+  --t28: 1.75rem;
+  --t44: 2.75rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: var(--t16);
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.pagina {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-block: 2.5rem 4rem;
+}
+
+h1, h2 {
+  font-family: var(--titulo);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--t44); letter-spacing: -0.01em; }
+h2 { font-size: var(--t28); }
+
+p { margin: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Cabeçalho: título, lema e busca */
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.lema {
+  margin-top: 0.75rem;
+  color: var(--tinta-suave);
+  max-width: 36ch;
+}
+
+.campo {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.campo label {
+  font-size: var(--t14);
+  color: var(--tinta-suave);
+}
+
+.campo-busca {
+  flex: 0 1 320px;
+  min-width: min(100%, 260px);
+}
+
+.busca-linha {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 8rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+select {
+  font: inherit;
+  color: var(--tinta);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--tinta);
+  border-radius: 0;
+  padding: 0.5rem 0;
+  min-height: 44px;
+  width: 100%;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="search"] {
+  font: inherit;
+  color: var(--tinta);
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--tinta);
+  border-radius: 0;
+  padding: 0.5rem 0;
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Prateleiras */
+.prateleiras {
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--regua);
+}
+
+.cabecalho-secao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.resumo {
+  color: var(--tinta-suave);
+}
+
+.prateleira {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 10rem) minmax(0, 1fr) 2.5rem;
+  align-items: end;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.prateleira .nome {
+  padding-bottom: 0.25rem;
+}
+
+.estante {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 3px;
+  min-height: 92px;
+  padding-inline: 2px;
+  border-bottom: 4px solid var(--tinta);
+}
+
+.lombada {
+  flex: none;
+  width: 14px;
+  height: 88px;
+  background: var(--cor);
+  box-shadow: inset -2px 0 0 rgba(28, 36, 48, 0.25);
+}
+
+.contagem {
+  text-align: right;
+  font-size: var(--t20);
+  font-variant-numeric: tabular-nums;
+}
+
+.vazio {
+  color: var(--tinta-suave);
+  padding-block: 1rem;
+}
+
+/* Layout em duas colunas: ficha de cadastro e lista de títulos */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  align-items: start;
+  gap: 3rem;
+  padding-top: 2rem;
+}
+
+.ficha {
+  grid-column: 2;
+  position: sticky;
+  top: 1.5rem;
+  border-top: 2px solid var(--tinta);
+  padding-top: 1.25rem;
+}
+
+.lista {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.ficha form {
+  margin-top: 1rem;
+}
+
+.ficha .campo {
+  margin-bottom: 1.25rem;
+}
+
+.erro {
+  color: var(--carimbo);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.erro:empty {
+  display: none;
+}
+
+.status {
+  margin-top: 1rem;
+}
+
+.status:empty {
+  display: none;
+}
+
+/* Botões */
+.botao,
+.botao-secundario {
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.botao {
+  background: var(--tinta);
+  color: var(--papel);
+  border: 0;
+}
+
+.botao:hover {
+  background: var(--tinta-suave);
+}
+
+.botao-secundario {
+  background: transparent;
+  color: var(--tinta);
+  border: 1.5px solid var(--tinta);
+}
+
+.botao-secundario:hover {
+  background: var(--regua);
+}
+
+.botao-secundario:disabled {
+  color: var(--tinta-suave);
+  border-color: var(--tinta-suave);
+  cursor: default;
+  background: transparent;
+}
+
+/* Lista de títulos */
+.lista-itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--tinta);
+}
+
+.lista-itens li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--regua);
+}
+
+.livro-titulo {
+  font-family: var(--titulo);
+  font-size: var(--t20);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.livro-autor {
+  color: var(--tinta-suave);
+  overflow-wrap: anywhere;
+}
+
+.livro-genero {
+  font-size: var(--t14);
+  color: var(--tinta-suave);
+}
+
+.livro-qtd {
+  font-size: var(--t20);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.5ch;
+  text-align: right;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.nota {
+  margin-top: 1.25rem;
+  color: var(--tinta-suave);
+}
+
+.exportar {
+  margin-top: 1.5rem;
+}
+
+.exportar summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.exportar textarea {
+  display: block;
+  width: 100%;
+  min-height: 12rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  font-family: var(--texto);
+  font-size: var(--t14);
+  line-height: 1.5;
+  color: var(--tinta);
+  background: transparent;
+  border: 1px solid var(--tinta-suave);
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+}
+
+.exportar .acoes {
+  margin-top: 0.75rem;
+}
+
+/* Único momento de movimento: lombadas novas entram na prateleira do gênero */
+@keyframes entrar {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.lombada.novo {
+  animation: entrar 260ms ease-out both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lombada.novo { animation: none; }
+  .botao, .botao-secundario { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .ficha,
+  .lista {
+    grid-column: 1;
+    position: static;
+  }
+  h1 { font-size: 2.25rem; }
+  .prateleira {
+    grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr) 2rem;
+    gap: 0.75rem;
+  }
+}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <header class="cabecalho">
+    <div>
+      <h1>Acervo da biblioteca</h1>
+      <p class="lema">Busque por título, autor ou gênero. Cada lombada é um exemplar.</p>
+    </div>
+    <div class="campo campo-busca">
+      <label for="busca" id="rotulo-busca">Buscar por título</label>
+      <div class="busca-linha">
+        <select id="campo-busca" aria-label="Campo da busca">
+          <option value="titulo">Título</option>
+          <option value="autor">Autor</option>
+          <option value="genero">Gênero</option>
+        </select>
+        <input type="search" id="busca" autocomplete="off">
+      </div>
+    </div>
+  </header>
+
+  <section class="prateleiras" aria-labelledby="h-prateleiras">
+    <div class="cabecalho-secao">
+      <h2 id="h-prateleiras">Prateleiras</h2>
+      <p class="resumo" id="resumo"></p>
+    </div>
+    <div id="prateleiras"></div>
+  </section>
+
+  <div class="layout">
+    <section class="ficha" aria-labelledby="h-ficha">
+      <h2 id="h-ficha">Ficha de cadastro</h2>
+      <form id="formulario" novalidate>
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="autor">Autor</label>
+          <input type="text" id="autor" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="genero">Gênero</label>
+          <input type="text" id="genero" list="generos" autocomplete="off">
+          <datalist id="generos"></datalist>
+        </div>
+        <div class="campo">
+          <label for="quantidade">Quantidade de exemplares</label>
+          <input type="number" id="quantidade" min="1" max="999" step="1" value="1" inputmode="numeric">
+        </div>
+        <p class="erro" id="erro" role="alert"></p>
+        <button class="botao" type="submit">Adicionar ao acervo</button>
+      </form>
+      <p class="status" id="status" aria-live="polite"></p>
+    </section>
+
+    <section class="lista" aria-labelledby="h-titulos">
+      <div class="cabecalho-secao">
+        <h2 id="h-titulos">Títulos</h2>
+        <p class="resumo" id="contagem-titulos"></p>
+      </div>
+      <div id="area-lista"></div>
+      <p class="nota" id="nota-armazenamento">Salvo neste navegador. Exporte o acervo para usar no sistema Python.</p>
+      <div class="acoes">
+        <button class="botao-secundario" type="button" id="importar-botao">Importar arquivo JSON</button>
+        <input type="file" id="arquivo" accept=".json,application/json" hidden>
+        <button class="botao-secundario" type="button" id="esvaziar">Esvaziar acervo</button>
+      </div>
+      <p class="erro" id="erro-importacao" role="alert"></p>
+      <details class="exportar">
+        <summary>Ver o JSON do acervo</summary>
+        <textarea id="json" readonly aria-label="JSON do acervo"></textarea>
+        <div class="acoes">
+          <button class="botao-secundario" type="button" id="copiar">Copiar JSON</button>
+        </div>
+        <p class="status" id="status-copia" aria-live="polite"></p>
+      </details>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const CHAVE = 'acervo-biblioteca-v1';
+  const CORES_FIXAS = {
+    'Romance': 'var(--pano-1)',
+    'Ficção Científica': 'var(--pano-2)',
+    'Fantasia': 'var(--pano-3)',
+    'Fábula': 'var(--pano-4)'
+  };
+  const PANOS = ['--pano-1', '--pano-2', '--pano-3', '--pano-4', '--pano-5', '--pano-6'];
+  const NOMES_CAMPO = { titulo: 'título', autor: 'autor', genero: 'gênero' };
+  const EXEMPLO = [
+    { titulo: 'Dom Casmurro', autor: 'Machado de Assis', genero: 'Romance', quantidade: 5 },
+    { titulo: '1984', autor: 'George Orwell', genero: 'Ficção Científica', quantidade: 3 },
+    { titulo: 'O Senhor dos Anéis', autor: 'J.R.R. Tolkien', genero: 'Fantasia', quantidade: 4 },
+    { titulo: 'Orgulho e Preconceito', autor: 'Jane Austen', genero: 'Romance', quantidade: 2 },
+    { titulo: 'Duna', autor: 'Frank Herbert', genero: 'Ficção Científica', quantidade: 6 },
+    { titulo: 'Harry Potter e a Pedra Filosofal', autor: 'J.K. Rowling', genero: 'Fantasia', quantidade: 8 },
+    { titulo: 'A Revolução dos Bichos', autor: 'George Orwell', genero: 'Fábula', quantidade: 3 },
+    { titulo: 'Memórias Póstumas de Brás Cubas', autor: 'Machado de Assis', genero: 'Romance', quantidade: 2 }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  let acervo = [];
+  let ultimoNovo = null;
+  let salvoOk = true;
+  let timerEsvaziar = null;
+  let confirmandoEsvaziar = false;
+
+  const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  const total = () => acervo.reduce((soma, livro) => soma + livro.quantidade, 0);
+  const normalizar = (texto) => texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+
+  function el(tag, classe, texto) {
+    const node = document.createElement(tag);
+    if (classe) node.className = classe;
+    if (texto !== undefined) node.textContent = texto;
+    return node;
+  }
+
+  function corDoGenero(genero) {
+    if (CORES_FIXAS[genero]) return CORES_FIXAS[genero];
+    let soma = 0;
+    for (const caractere of genero) soma += caractere.codePointAt(0);
+    return `var(${PANOS[soma % PANOS.length]})`;
+  }
+
+  function validarLista(dados) {
+    if (!Array.isArray(dados)) {
+      return { ok: false, erro: 'O arquivo não tem uma lista de livros.' };
+    }
+    for (let i = 0; i < dados.length; i++) {
+      const livro = dados[i];
+      const valido = livro
+        && typeof livro.titulo === 'string' && livro.titulo.trim() !== ''
+        && typeof livro.autor === 'string' && livro.autor.trim() !== ''
+        && typeof livro.genero === 'string' && livro.genero.trim() !== ''
+        && Number.isInteger(livro.quantidade) && livro.quantidade >= 0;
+      if (!valido) {
+        return {
+          ok: false,
+          erro: `O item ${i + 1} não tem título, autor, gênero ou quantidade válidos. Nada foi importado.`
+        };
+      }
+    }
+    return { ok: true };
+  }
+
+  function salvar() {
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(acervo));
+      salvoOk = true;
+    } catch (erro) {
+      salvoOk = false;
+    }
+    const nota = $('nota-armazenamento');
+    nota.textContent = salvoOk
+      ? 'Salvo neste navegador. Exporte o acervo para usar no sistema Python.'
+      : 'Não foi possível salvar neste navegador. Copie o JSON antes de sair.';
+  }
+
+  function carregar() {
+    try {
+      const bruto = localStorage.getItem(CHAVE);
+      if (bruto) {
+        const dados = JSON.parse(bruto);
+        if (validarLista(dados).ok) acervo = dados;
+      }
+    } catch (erro) {
+      acervo = [];
+    }
+  }
+
+  function renderPrateleiras() {
+    const area = $('prateleiras');
+    area.replaceChildren();
+    if (acervo.length === 0) {
+      area.append(el('p', 'vazio', 'Nenhum exemplar cadastrado ainda.'));
+      return;
+    }
+    const grupos = new Map();
+    for (const livro of acervo) {
+      grupos.set(livro.genero, (grupos.get(livro.genero) || 0) + livro.quantidade);
+    }
+    for (const [genero, qtd] of grupos) {
+      const linha = el('div', 'prateleira');
+      const estante = el('div', 'estante');
+      estante.setAttribute('role', 'img');
+      estante.setAttribute('aria-label', `${genero}: ${plural(qtd, 'exemplar', 'exemplares')}`);
+      const novos = ultimoNovo && ultimoNovo.genero === genero ? ultimoNovo.quantidade : 0;
+      for (let i = 0; i < qtd; i++) {
+        const lombada = el('span', 'lombada');
+        lombada.style.setProperty('--cor', corDoGenero(genero));
+        lombada.setAttribute('aria-hidden', 'true');
+        const posicaoNova = i - (qtd - novos);
+        if (posicaoNova >= 0) {
+          lombada.classList.add('novo');
+          lombada.style.setProperty('--atraso', `${Math.min(posicaoNova * 40, 240)}ms`);
+        }
+        estante.append(lombada);
+      }
+      linha.append(el('p', 'nome', genero), estante, el('p', 'contagem', String(qtd)));
+      area.append(linha);
+    }
+    ultimoNovo = null;
+  }
+
+  function renderLista() {
+    const area = $('area-lista');
+    area.replaceChildren();
+    const campo = $('campo-busca').value;
+    const termoOriginal = $('busca').value.trim();
+    const termo = normalizar(termoOriginal);
+    const filtrados = acervo.filter((livro) => normalizar(String(livro[campo])).includes(termo));
+
+    $('contagem-titulos').textContent = termo
+      ? `${filtrados.length} de ${plural(acervo.length, 'título', 'títulos')}`
+      : plural(acervo.length, 'título', 'títulos');
+
+    if (acervo.length === 0) {
+      const bloco = el('div', 'vazio');
+      bloco.append(el('p', null, 'O acervo está vazio. Cadastre o primeiro título ao lado.'));
+      const botao = el('button', 'botao-secundario', 'Carregar os oito títulos do relatório');
+      botao.type = 'button';
+      botao.style.marginTop = '1rem';
+      botao.addEventListener('click', carregarExemplo);
+      bloco.append(botao);
+      area.append(bloco);
+      return;
+    }
+
+    if (filtrados.length === 0) {
+      area.append(el('p', 'vazio', `Nenhum ${NOMES_CAMPO[campo]} contém “${termoOriginal}”. Tente só parte do nome.`));
+      return;
+    }
+
+    const lista = el('ul', 'lista-itens');
+    for (const livro of filtrados) {
+      const item = el('li');
+      const texto = el('div');
+      texto.append(
+        el('p', 'livro-titulo', livro.titulo),
+        el('p', 'livro-autor', livro.autor),
+        el('p', 'livro-genero', livro.genero)
+      );
+      const qtd = el('span', 'livro-qtd');
+      qtd.append(el('span', 'sr-only', 'Exemplares: '), document.createTextNode(String(livro.quantidade)));
+      item.append(texto, qtd);
+      lista.append(item);
+    }
+    area.append(lista);
+  }
+
+  function atualizarDatalist() {
+    const lista = $('generos');
+    lista.replaceChildren();
+    const generos = [...new Set(acervo.map((livro) => livro.genero))];
+    for (const genero of generos) {
+      const opcao = el('option');
+      opcao.value = genero;
+      lista.append(opcao);
+    }
+  }
+
+  function atualizarExportacao() {
+    $('json').value = JSON.stringify(acervo, null, 4);
+  }
+
+  function atualizarResumo() {
+    $('resumo').textContent = acervo.length === 0
+      ? 'Acervo vazio.'
+      : `${plural(acervo.length, 'título', 'títulos')} e ${plural(total(), 'exemplar', 'exemplares')} no acervo.`;
+  }
+
+  function renderTudo() {
+    renderPrateleiras();
+    renderLista();
+    atualizarResumo();
+    atualizarDatalist();
+    atualizarExportacao();
+    $('esvaziar').disabled = acervo.length === 0;
+  }
+
+  function cadastrar(evento) {
+    evento.preventDefault();
+    const campos = {
+      titulo: $('titulo'),
+      autor: $('autor'),
+      genero: $('genero'),
+      quantidade: $('quantidade')
+    };
+    for (const campo of Object.values(campos)) campo.removeAttribute('aria-invalid');
+
+    const titulo = campos.titulo.value.trim();
+    const autor = campos.autor.value.trim();
+    const genero = campos.genero.value.trim();
+    const textoQtd = campos.quantidade.value.trim();
+    const qtd = Number(textoQtd);
+
+    let erro = null;
+    let alvo = null;
+    if (!titulo) {
+      erro = 'Informe o título.';
+      alvo = campos.titulo;
+    } else if (!autor) {
+      erro = 'Informe o autor.';
+      alvo = campos.autor;
+    } else if (!genero) {
+      erro = 'Informe o gênero.';
+      alvo = campos.genero;
+    } else if (textoQtd === '' || !Number.isInteger(qtd) || qtd < 1 || qtd > 999) {
+      erro = 'A quantidade precisa ser um número inteiro de 1 a 999.';
+      alvo = campos.quantidade;
+    }
+
+    if (erro) {
+      $('erro').textContent = erro;
+      alvo.setAttribute('aria-invalid', 'true');
+      alvo.focus();
+      return;
+    }
+
+    $('erro').textContent = '';
+    acervo.push({ titulo, autor, genero, quantidade: qtd });
+    ultimoNovo = { genero, quantidade: qtd };
+    salvar();
+    renderTudo();
+    $('status').textContent = `${titulo} entrou no acervo com ${plural(qtd, 'exemplar', 'exemplares')}.`;
+
+    campos.titulo.value = '';
+    campos.autor.value = '';
+    campos.quantidade.value = '1';
+    campos.titulo.focus();
+  }
+
+  function carregarExemplo() {
+    acervo = EXEMPLO.map((livro) => ({ ...livro }));
+    ultimoNovo = null;
+    salvar();
+    renderTudo();
+    $('status').textContent = `Oito títulos carregados: ${plural(total(), 'exemplar', 'exemplares')}.`;
+  }
+
+  function resetarEsvaziar() {
+    confirmandoEsvaziar = false;
+    clearTimeout(timerEsvaziar);
+    $('esvaziar').textContent = 'Esvaziar acervo';
+  }
+
+  function esvaziar() {
+    if (!confirmandoEsvaziar) {
+      confirmandoEsvaziar = true;
+      $('esvaziar').textContent = 'Confirmar: esvaziar o acervo';
+      timerEsvaziar = setTimeout(resetarEsvaziar, 4000);
+      return;
+    }
+    resetarEsvaziar();
+    acervo = [];
+    ultimoNovo = null;
+    salvar();
+    renderTudo();
+    $('status').textContent = 'Acervo esvaziado.';
+  }
+
+  async function importar(evento) {
+    const arquivo = evento.target.files[0];
+    evento.target.value = '';
+    if (!arquivo) return;
+    $('erro-importacao').textContent = '';
+    try {
+      const dados = JSON.parse(await arquivo.text());
+      const resultado = validarLista(dados);
+      if (!resultado.ok) {
+        $('erro-importacao').textContent = resultado.erro;
+        return;
+      }
+      const novos = dados.map((livro) => ({
+        titulo: livro.titulo.trim(),
+        autor: livro.autor.trim(),
+        genero: livro.genero.trim(),
+        quantidade: livro.quantidade
+      }));
+      acervo = acervo.concat(novos);
+      ultimoNovo = null;
+      salvar();
+      renderTudo();
+      $('status').textContent = `${plural(novos.length, 'título importado', 'títulos importados')}. Foram acrescentados ao acervo atual.`;
+    } catch (erro) {
+      $('erro-importacao').textContent = 'Não foi possível ler o arquivo. Confira se ele é um JSON exportado por este sistema.';
+    }
+  }
+
+  async function copiar() {
+    const texto = $('json');
+    try {
+      await navigator.clipboard.writeText(texto.value);
+      $('status-copia').textContent = 'JSON copiado.';
+    } catch (erro) {
+      texto.select();
+      $('status-copia').textContent = 'Não foi possível copiar. O texto foi selecionado para você copiar manualmente.';
+    }
+  }
+
+  $('formulario').addEventListener('submit', cadastrar);
+  function atualizarRotulo() {
+    $('rotulo-busca').textContent = `Buscar por ${NOMES_CAMPO[$('campo-busca').value]}`;
+  }
+
+  $('busca').addEventListener('input', renderLista);
+  $('campo-busca').addEventListener('change', () => {
+    atualizarRotulo();
+    renderLista();
+  });
+  $('importar-botao').addEventListener('click', () => $('arquivo').click());
+  $('arquivo').addEventListener('change', importar);
+  $('esvaziar').addEventListener('click', esvaziar);
+  $('copiar').addEventListener('click', copiar);
+
+  carregar();
+  renderTudo();
+})();
+</script>
+</body>
+</html>
