@@ -1,1 +1,10 @@
 .env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.vscode/
+.idea/
+Thumbs.db
