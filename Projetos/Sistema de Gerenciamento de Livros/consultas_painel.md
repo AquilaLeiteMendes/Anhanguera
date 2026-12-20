@@ -345,3 +345,28 @@ JOIN acabamento ac ON ac.acabamento_id = l.acabamento_id
 GROUP BY ac.capa
 ORDER BY qtd_titulos DESC;
 ```
+
+
+## Variante para MySQL 8.0 ou superior
+
+As consultas acima são para PostgreSQL. A consulta abaixo lista todos os livros, com a situação e a contagem de títulos por situação, e foi adaptada para MySQL 8.0 ou superior.
+
+A coluna `DISPONIVEL` indica se o livro está em estoque (1) ou indisponível (0). Ela não é a quantidade de exemplares, que não existe na tabela `livro`.
+
+```sql
+SELECT
+    LIVRO_ID,
+    TITULO,
+    SITUACAO,
+    CASE
+        WHEN UPPER(SITUACAO) = 'EM ESTOQUE' THEN 1
+        ELSE 0
+    END AS DISPONIVEL,
+    COUNT(*) OVER (
+        PARTITION BY UPPER(SITUACAO)
+    ) AS TOTAL_POR_SITUACAO
+FROM LIVRO
+ORDER BY SITUACAO, TITULO;
+```
+
+Status: a lógica foi verificada em SQLite sobre os 22 registros da exportação anonimizada, com 17 livros em estoque e 5 indisponíveis. A sintaxe segue a documentação do MySQL 8.0, mas a consulta ainda não foi executada em um servidor MySQL.
