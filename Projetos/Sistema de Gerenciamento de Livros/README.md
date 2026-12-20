@@ -3,6 +3,7 @@
 Arquivos desta pasta:
 
 - `biblioteca.html` (interface web para cadastrar livros, buscar no acervo por título, autor ou gênero e ver a quantidade de exemplares por gênero; lê e grava o mesmo formato do `livraria.json`);
+- `api/` (protótipo da API do acervo em FastAPI com SQLite; ver `api/README.md`);
 - `livraria.json` (acervo de 22 títulos, com a quantidade registrada de cada um);
 - `livraria_postgresql_anonimizado.json` (exportação relacional do banco, com 10 tabelas e 231 registros; dados pessoais dos clientes substituídos por identificadores);
 - `philos.html` (painel visual de demonstração Philos — Biblioteca Escolar; dados fixos; a página não lê os JSONs);
@@ -41,4 +42,4 @@ Exemplo, com os dois primeiros registros:
 ]
 ```
 
-O código Python do sistema não está nesta pasta.
+O código Python original do sistema (notebook e pacote) não está nesta pasta. A pasta `api/` é um protótipo novo, alimentado pelo `livraria.json`.
